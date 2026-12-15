@@ -178,16 +178,21 @@ class RagBenchmarkTest {
 
     private Map<String, Object> ttft(JsonNode questions, Map<String, UUID> repoIds, int count) {
         try {
+            // Warm-up with a realistic, full-size RAG prompt (excluded from samples), so the
+            // first measured sample does not pay the model's cold-start / prompt-cache cost.
+            JsonNode warm = questions.get(questions.size() - 1);
             long w0 = System.nanoTime();
-            firstToken("You are a test.", "Say hi.");
+            RetrievedContext warmCtx = retriever.retrieve(
+                    repoIds.get(warm.get("repo").asString()), warm.get("question").asString());
+            firstToken(promptBuilder.systemPrompt(warm.get("repo").asString()),
+                    promptBuilder.userPrompt(warmCtx.contextText(), warm.get("question").asString()));
             double warmupMs = (System.nanoTime() - w0) / 1e6;
 
+            // Every second question, so all repos are sampled (questions are grouped by repo).
+            int stride = Math.max(1, questions.size() / Math.max(1, count));
             List<Map<String, Object>> samples = new ArrayList<>();
-            int n = 0;
-            for (JsonNode q : questions) {
-                if (n++ >= count) {
-                    break;
-                }
+            for (int qi = 0; qi < questions.size() && samples.size() < count; qi += stride) {
+                JsonNode q = questions.get(qi);
                 String repoName = q.get("repo").asString();
                 long t0 = System.nanoTime();
                 RetrievedContext ctx = retriever.retrieve(repoIds.get(repoName), q.get("question").asString());
