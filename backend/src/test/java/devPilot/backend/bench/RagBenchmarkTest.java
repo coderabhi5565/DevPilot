@@ -194,6 +194,7 @@ class RagBenchmarkTest {
     }
 
     private Map<String, Object> ttft(JsonNode questions, Map<String, UUID> repoIds, int count) {
+        boolean uniquePrefix = Boolean.parseBoolean(System.getProperty("bench.ttftUniquePrefix", "true"));
         try {
             // Warm-up with a realistic, full-size RAG prompt (excluded from samples), so the
             // first measured sample does not pay the model's cold-start / prompt-cache cost.
@@ -214,14 +215,18 @@ class RagBenchmarkTest {
                 long t0 = System.nanoTime();
                 RetrievedContext ctx = retriever.retrieve(repoIds.get(repoName), q.get("question").asString());
                 double retrievalMs = (System.nanoTime() - t0) / 1e6;
-                String system = promptBuilder.systemPrompt(repoName);
+                // A unique first line defeats Ollama's KV prefix reuse between consecutive prompts,
+                // so every sample pays the full prompt evaluation and stages are comparable.
+                // Without it TTFT depends on how much consecutive prompts happen to share.
+                String system = (uniquePrefix ? "[request " + UUID.randomUUID() + "]\n" : "")
+                        + promptBuilder.systemPrompt(repoName);
                 String user = promptBuilder.userPrompt(ctx.contextText(), q.get("question").asString());
                 firstToken(system, user);
                 double ttftMs = (System.nanoTime() - t0) / 1e6;
                 samples.add(Map.of("id", q.get("id").asString(), "retrievalMs", retrievalMs, "ttftMs", ttftMs,
                         "promptChars", system.length() + user.length()));
             }
-            return Map.of("warmupMs", warmupMs, "samples", samples);
+            return Map.of("warmupMs", warmupMs, "uniquePrefix", uniquePrefix, "samples", samples);
         } catch (Exception e) {
             System.out.println("[bench] TTFT not measured: " + e.getMessage());
             return null;

@@ -205,6 +205,15 @@ def render(data):
         out.append(f"Prompt size in the TTFT flow: median {sorted(prompt_chars)[(len(prompt_chars) - 1) // 2]} chars, "
                    f"max {max(prompt_chars)} chars.")
         out.append("")
+    ttft_meta = data.get("ttft") or {}
+    if ttft_vals is not None:
+        if ttft_meta.get("uniquePrefix"):
+            out.append("TTFT prompts start with a unique nonce, so Ollama cannot reuse a cached prompt prefix: "
+                       "every sample pays full prompt evaluation.")
+        else:
+            out.append("TTFT prompts were not made unique: Ollama may reuse the KV cache of a previous prompt "
+                       "with the same prefix, so samples mix full and partial prompt evaluation.")
+        out.append("")
     if ttft_vals is None:
         out.append("TTFT not measured: chat model unavailable.")
         out.append("")
