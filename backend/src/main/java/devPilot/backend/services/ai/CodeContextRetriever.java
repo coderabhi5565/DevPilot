@@ -1,37 +1,35 @@
 package devPilot.backend.services.ai;
 
-import org.springframework.stereotype.Service;
-
+import java.util.List;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 import org.springframework.ai.document.Document;
-import org.springframework.ai.vectorstore.SearchRequest;
-import org.springframework.ai.vectorstore.VectorStore;
-import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
+import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.stereotype.Service;
+
 import lombok.RequiredArgsConstructor;
 
+/**
+ * RAG retrieval step: embed the question, then find the repository's closest code chunks.
+ */
 @Service
 @RequiredArgsConstructor
 public class CodeContextRetriever {
     private static final String NO_MATCHES = "(no matching code chunks found)";
 
-    private final VectorStore vectorStore;
-    private final CitationMapper citationMapper; 
+    private final EmbeddingModel embeddingModel;
+    private final ChunkSearchRepository chunkSearch;
+    private final CitationMapper citationMapper;
 
-     public RetrievedContext retrieve(UUID repositoryId, String question) {
-        var filter = new FilterExpressionBuilder()
-                .eq(RagSettings.METADATA_REPO_ID, repositoryId.toString())
-                .build();
+    public RetrievedContext retrieve(UUID repositoryId, String question) {
+        float[] queryEmbedding = embeddingModel.embed(question);
+        List<Document> documents = chunkSearch.vectorSearch(
+                repositoryId.toString(), queryEmbedding, RagSettings.TOP_K_CHUNKS);
+        return toContext(documents);
+    }
 
-        var search = SearchRequest.builder()
-                .query(question)
-                .topK(RagSettings.TOP_K_CHUNKS)
-                .filterExpression(filter)
-                .build();
-
-        var documents = vectorStore.similaritySearch(search);
-
+    private RetrievedContext toContext(List<Document> documents) {
         var citations = documents.stream()
                 .map(citationMapper::fromDocument)
                 .distinct()
@@ -44,7 +42,6 @@ public class CodeContextRetriever {
         if (contextText.isBlank()) {
             contextText = NO_MATCHES;
         }
-
         return new RetrievedContext(citations, contextText);
     }
 }
