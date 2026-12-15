@@ -20,5 +20,7 @@ target/
 # Logs
 *.log
 
-# Benchmark repo clones
+# Benchmarks: repo clones and temporary worktrees are local; raw logs are kept
 benchmarks/.repos/
+benchmarks/.worktrees/
+!benchmarks/results/*.log

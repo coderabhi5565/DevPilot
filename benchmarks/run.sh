@@ -1,23 +1,44 @@
 #!/usr/bin/env bash
-# One-command benchmark: ./benchmarks/run.sh <label>
-# Fetches pinned repos, starts Postgres, indexes + evaluates through the real backend
-# beans (RagBenchmarkTest), then renders benchmarks/results/<label>.{json,md}.
+# One-command benchmark:  ./benchmarks/run.sh <label> [git-ref]   (ref defaults to HEAD)
+#
+# Builds the backend from a CLEAN git worktree of <git-ref>, so results always belong to an
+# exact commit, never to uncommitted edits. Only the harness (RagBenchmarkTest.java) is copied
+# in from the current tree, so old commits are measured with the same methodology.
+# Then: fetch pinned repos, start Postgres (+ Redis if defined), flush Redis, index + evaluate
+# via the real backend beans, and render benchmarks/results/<label>.{json,md,log}.
 # AI provider/model come from the repo-root .env (see .env.example).
 set -euo pipefail
-LABEL="${1:?usage: benchmarks/run.sh <label> [extra -D flags]}"; shift || true
+LABEL="${1:?usage: benchmarks/run.sh <label> [git-ref] [extra -D flags]}"; shift
+REF="${1:-HEAD}"; [ $# -gt 0 ] && shift
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+SHA="$(git -C "$ROOT" rev-parse --short "$REF")"
+WT="$ROOT/benchmarks/.worktrees/$LABEL"
+RESULTS="$ROOT/benchmarks/results"
+mkdir -p "$RESULTS"
 
 "$ROOT/benchmarks/fetch_repos.sh"
 docker compose -f "$ROOT/docker-compose.yml" up -d --wait
+if docker ps --format '{{.Names}}' | grep -qx devpilot-redis; then
+  docker exec devpilot-redis redis-cli FLUSHALL > /dev/null   # measure from a cold cache
+fi
 
-cd "$ROOT/backend"
-./mvnw -q test \
+git -C "$ROOT" worktree remove --force "$WT" 2>/dev/null || true
+git -C "$ROOT" worktree add --detach --quiet "$WT" "$SHA"
+trap 'git -C "$ROOT" worktree remove --force "$WT" 2>/dev/null || true' EXIT
+mkdir -p "$WT/backend/src/test/java/devPilot/backend/bench"
+cp "$ROOT/backend/src/test/java/devPilot/backend/bench/RagBenchmarkTest.java" \
+   "$WT/backend/src/test/java/devPilot/backend/bench/"
+[ -f "$ROOT/.env" ] && cp "$ROOT/.env" "$WT/.env"
+
+rm -f "$RESULTS/$LABEL.json" "$RESULTS/$LABEL.md"
+echo "benchmarking $SHA ($REF) as '$LABEL'"
+(cd "$WT/backend" && ./mvnw -q test \
   -Dtest=RagBenchmarkTest -Dgroups=benchmark -DexcludedGroups=none \
   -Dsurefire.failIfNoSpecifiedTests=false \
-  -Dbench.root="$ROOT/benchmarks" -Dbench.label="$LABEL" \
-  -Dbench.gitSha="$(git -C "$ROOT" rev-parse --short HEAD)" "$@" \
-  | tee "$ROOT/benchmarks/results/$LABEL.log" | grep '\[bench\]' || true
+  -Dbench.root="$ROOT/benchmarks" -Dbench.label="$LABEL" -Dbench.gitSha="$SHA" "$@") \
+  > "$RESULTS/$LABEL.log" 2>&1 || true
+grep '\[bench\]' "$RESULTS/$LABEL.log" || true
 
-test -f "$ROOT/benchmarks/results/$LABEL.json" || { echo "benchmark failed, see results/$LABEL.log"; exit 1; }
-python3 -I "$ROOT/benchmarks/report.py" "$ROOT/benchmarks/results/$LABEL.json" > "$ROOT/benchmarks/results/$LABEL.md"
+test -f "$RESULTS/$LABEL.json" || { echo "benchmark failed, see benchmarks/results/$LABEL.log"; exit 1; }
+python3 -I "$ROOT/benchmarks/report.py" "$RESULTS/$LABEL.json" > "$RESULTS/$LABEL.md"
 echo "wrote benchmarks/results/$LABEL.md"

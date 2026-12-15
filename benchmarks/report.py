@@ -168,16 +168,15 @@ def render(data):
     out.append("")
     cold, repeat = latency_samples(qs)
     ttft_vals, ret_vals = ttft_samples(data)
-    rows = [["Retrieval (cold)", fmt_ms(percentile(cold, 50)), fmt_ms(percentile(cold, 95)), len(cold)]]
+    def row(name, vals):
+        return [name, fmt_ms(percentile(vals, 50)), fmt_ms(percentile(vals, 95)), fmt_ms(max(vals)), len(vals)]
+    rows = [row("Retrieval, first ask (pass 1)", cold)]
     if repeat:
-        rows.append(["Retrieval (repeat)", fmt_ms(percentile(repeat, 50)),
-                     fmt_ms(percentile(repeat, 95)), len(repeat)])
+        rows.append(row("Retrieval, repeated ask (passes 2+)", repeat))
     if ttft_vals is not None:
-        rows.append(["Time to first token", fmt_ms(percentile(ttft_vals, 50)),
-                     fmt_ms(percentile(ttft_vals, 95)), len(ttft_vals)])
-        rows.append(["Retrieval part of TTFT flow", fmt_ms(percentile(ret_vals, 50)),
-                     fmt_ms(percentile(ret_vals, 95)), len(ret_vals)])
-    out += table(["Metric", "p50 (ms)", "p95 (ms)", "samples"], rows)
+        rows.append(row("Time to first token", ttft_vals))
+        rows.append(row("Retrieval part of TTFT flow", ret_vals))
+    out += table(["Metric", "p50 (ms)", "p95 (ms)", "max (ms)", "samples"], rows)
     out.append("")
     if ttft_vals is None:
         out.append("TTFT not measured: chat model unavailable.")
