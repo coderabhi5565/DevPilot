@@ -19,6 +19,7 @@ import devPilot.backend.exceptions.NotFoundException;
 import devPilot.backend.repository.RepositoryRepository;
 import devPilot.backend.services.UserService;
 import devPilot.backend.services.ai.RagSettings;
+import devPilot.backend.services.ai.RetrievalCache;
 import devPilot.backend.services.github.GitHubRateLimiter;
 import devPilot.backend.services.github.GithubApiClient;
 import devPilot.backend.services.github.GithubRepoContentSource;
@@ -40,6 +41,7 @@ public class IndexingService {
     private final CodeChunker codeChunker;
     private final GitHubRateLimiter rateLimiter;
     private final VectorStore vectorStore;
+    private final RetrievalCache retrievalCache;
 
     @Value("${app.indexing.max-file-bytes:102400}")
     private long maxFileBytes;
@@ -93,6 +95,7 @@ public class IndexingService {
     public int indexFromSource(Repository repo, RepoContentSource source) {
         UUID repoId = repo.getId();
         deleteExistingVectors(repoId.toString());
+        retrievalCache.evictRepo(repoId.toString());
 
         List<String> filePaths = listIndexableFiles(source.listFiles());
 
@@ -125,6 +128,8 @@ public class IndexingService {
         if (!batch.isEmpty()) {
             vectorStore.add(batch);
         }
+        // Results cached while the index was being rebuilt are stale.
+        retrievalCache.evictRepo(repoId.toString());
 
         markReady(repoId, filePaths.size(), processed, totalChunks, repo.getFullName());
         return totalChunks;
