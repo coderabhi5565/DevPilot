@@ -3,7 +3,6 @@ package devPilot.backend.services.indexing;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.stereotype.Service;
@@ -22,6 +21,7 @@ import devPilot.backend.services.UserService;
 import devPilot.backend.services.ai.RagSettings;
 import devPilot.backend.services.github.GitHubRateLimiter;
 import devPilot.backend.services.github.GithubApiClient;
+import devPilot.backend.services.github.GithubRepoContentSource;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -72,16 +72,29 @@ public class IndexingService {
     }
 
 
-      private void doIndex(UUID repoId, UUID userId) {
+    private void doIndex(UUID repoId, UUID userId) {
         Repository repo = repositoryRepository.findById(repoId)
                 .orElseThrow(() -> new NotFoundException("Repository not found"));
         String token = userService.decryptAccessToken(userService.requiredById(userId));
 
+        RepoContentSource source = new GithubRepoContentSource(
+                gitHubApiClient, rateLimiter, token,
+                repo.getOwner(), repo.getName(), repo.getDefaultBranch());
+        indexFromSource(repo, source);
+    }
+
+    /**
+     * Synchronously (re)indexes a repository from any content source:
+     * delete old vectors, filter files, chunk, embed and store in batches.
+     * Used by the async GitHub flow and directly by the benchmark harness.
+     *
+     * @return number of chunks written
+     */
+    public int indexFromSource(Repository repo, RepoContentSource source) {
+        UUID repoId = repo.getId();
         deleteExistingVectors(repoId.toString());
 
-        Map<String, Object> tree = gitHubApiClient.getRepoTree(
-                token, repo.getOwner(), repo.getName(), repo.getDefaultBranch());
-        List<String> filePaths = listIndexableFiles(tree);
+        List<String> filePaths = listIndexableFiles(source.listFiles());
 
         updateProgress(repoId, filePaths.size(), 0, 0, IndexStatus.INDEXING, null);
 
@@ -91,8 +104,7 @@ public class IndexingService {
 
         for (String path : filePaths) {
             try {
-                String content = gitHubApiClient.getFileContent(
-                        token, repo.getOwner(), repo.getName(), path);
+                String content = source.readFile(path);
                 List<Document> chunks = codeChunker.chunkFile(repoId.toString(), path, content);
                 batch.addAll(chunks);
                 totalChunks += chunks.size();
@@ -108,7 +120,6 @@ public class IndexingService {
             if (processed % PROGRESS_EVERY_N_FILES == 0 || processed == filePaths.size()) {
                 updateProgress(repoId, filePaths.size(), processed, totalChunks, IndexStatus.INDEXING, null);
             }
-            rateLimiter.pause();
         }
 
         if (!batch.isEmpty()) {
@@ -116,24 +127,13 @@ public class IndexingService {
         }
 
         markReady(repoId, filePaths.size(), processed, totalChunks, repo.getFullName());
+        return totalChunks;
     }
 
-
-       @SuppressWarnings("unchecked")
-    private List<String> listIndexableFiles(Map<String, Object> tree) {
-        if (tree == null || tree.get("tree") == null) {
-            return List.of();
-        }
-
-        List<Map<String, Object>> entries = (List<Map<String, Object>>) tree.get("tree");
-        return entries.stream()
-                .filter(entry -> "blob".equals(String.valueOf(entry.get("type"))))
-                .filter(entry -> {
-                    String path = String.valueOf(entry.get("path"));
-                    long size = entry.get("size") instanceof Number n ? n.longValue() : 0L;
-                    return fileFilter.isEligible(path, size, maxFileBytes);
-                })
-                .map(entry -> String.valueOf(entry.get("path")))
+    private List<String> listIndexableFiles(List<RepoContentSource.FileEntry> files) {
+        return files.stream()
+                .filter(f -> fileFilter.isEligible(f.path(), f.sizeBytes(), maxFileBytes))
+                .map(RepoContentSource.FileEntry::path)
                 .toList();
     }
 
