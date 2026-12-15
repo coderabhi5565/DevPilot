@@ -1,0 +1,5 @@
+# owner/name  tag   (pinned so every run indexes identical source)
+pallets/itsdangerous 2.2.0
+gin-gonic/gin v1.10.0
+expressjs/express 4.21.2
+pallets/flask 3.1.0
