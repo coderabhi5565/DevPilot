@@ -84,7 +84,10 @@ public class GithubApiClient {
     }
     
     private RestClient client(String accessToken){
-          return restClientBuilder
+        // clone(): the injected builder is an application-wide singleton. Configuring it in
+        // place left the last user's token on it and let concurrent requests from two users
+        // build clients with each other's token.
+        return restClientBuilder.clone()
                 .baseUrl(API_BASE)
                 .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + accessToken)
                 .defaultHeader(HttpHeaders.ACCEPT, "application/vnd.github+json")
