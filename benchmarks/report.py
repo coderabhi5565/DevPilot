@@ -178,6 +178,28 @@ def render(data):
         rows.append(row("Retrieval part of TTFT flow", ret_vals))
     out += table(["Metric", "p50 (ms)", "p95 (ms)", "max (ms)", "samples"], rows)
     out.append("")
+    # Per-pass view: the same 40 questions, repeated. Without a cache every pass does identical
+    # work, so pass-to-pass differences come from the machine, not the code.
+    lat_by_pass = [q.get("latencyMs") or [] for q in qs]
+    n_pass = max((len(x) for x in lat_by_pass), default=0)
+    ret = data.get("retrieval") or {}
+    loads = ret.get("loadAveragePerPass") or []
+    cache = {c["pass"]: c for c in ret.get("cachePerPass") or []}
+    if n_pass:
+        prow = []
+        for p in range(n_pass):
+            vals = [x[p] for x in lat_by_pass if len(x) > p]
+            c = cache.get(p + 1)
+            hit_rate = (f"{c['hits'] / (c['hits'] + c['misses']):.0%} ({c['hits']}/{c['hits'] + c['misses']})"
+                        if c and (c["hits"] + c["misses"]) else "n/a")
+            prow.append([p + 1, fmt_ms(percentile(vals, 50)), fmt_ms(percentile(vals, 95)),
+                         f"{loads[p]:.2f}" if p < len(loads) else "n/a", hit_rate])
+        out += table(["Pass", "p50 (ms)", "p95 (ms)", "load avg (1m) after pass", "cache hit rate"], prow)
+        out.append("")
+    start_load = (data.get("config") or {}).get("loadAverageAtStart")
+    if start_load is not None:
+        out.append(f"System load average (1 min) at start: {start_load:.2f}.")
+        out.append("")
     prompt_chars = [x["promptChars"] for x in (data.get("ttft") or {}).get("samples", []) if "promptChars" in x]
     if prompt_chars:
         out.append(f"Prompt size in the TTFT flow: median {sorted(prompt_chars)[(len(prompt_chars) - 1) // 2]} chars, "

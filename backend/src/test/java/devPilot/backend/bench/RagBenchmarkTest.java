@@ -66,6 +66,7 @@ class RagBenchmarkTest {
     @Autowired JdbcTemplate jdbc;
     @Autowired JsonMapper json;
     @Autowired Environment env;
+    @Autowired org.springframework.context.ApplicationContext applicationContext;
 
     @Test
     void runBenchmark() throws Exception {
@@ -124,7 +125,10 @@ class RagBenchmarkTest {
         List<Map<String, Object>> qRows = new ArrayList<>();
         Map<String, List<Double>> latencies = new LinkedHashMap<>();
         Map<String, RetrievedContext> firstResult = new LinkedHashMap<>();
+        List<Map<String, Object>> cachePerPass = new ArrayList<>();
+        List<Double> loadPerPass = new ArrayList<>();
         for (int pass = 0; pass < passes; pass++) {
+            long[] before = cacheCounters();
             for (JsonNode q : questions) {
                 String id = q.get("id").asString();
                 UUID repoId = repoIds.get(q.get("repo").asString());
@@ -134,6 +138,12 @@ class RagBenchmarkTest {
                 latencies.computeIfAbsent(id, k -> new ArrayList<>()).add(ms);
                 firstResult.putIfAbsent(id, ctx);
             }
+            long[] after = cacheCounters();
+            if (before != null && after != null) {
+                cachePerPass.add(Map.of("pass", pass + 1,
+                        "hits", after[0] - before[0], "misses", after[1] - before[1]));
+            }
+            loadPerPass.add(loadAverage());
         }
         for (JsonNode q : questions) {
             String id = q.get("id").asString();
@@ -164,7 +174,14 @@ class RagBenchmarkTest {
             row.put("citationsWithLines", withLines);
             qRows.add(row);
         }
-        out.put("retrieval", Map.of("questions", qRows));
+        Map<String, Object> retrieval = new LinkedHashMap<>();
+        retrieval.put("questions", qRows);
+        retrieval.put("loadAveragePerPass", loadPerPass);
+        if (!cachePerPass.isEmpty()) {
+            // RetrievalCache counts one lookup per cache read (embedding and/or result entry).
+            retrieval.put("cachePerPass", cachePerPass);
+        }
+        out.put("retrieval", retrieval);
 
         // 3. Time to first token (retrieval + prompt + streamed LLM until first token)
         out.put("ttft", ttft(questions, repoIds, ttftCount));
@@ -220,6 +237,26 @@ class RagBenchmarkTest {
                 .blockFirst();
     }
 
+    /**
+     * {hits, misses} from RetrievalCache if this commit has one, else null. Looked up by name and
+     * reflection because this harness is also compiled into older commits that predate the cache.
+     */
+    private long[] cacheCounters() {
+        try {
+            Object cache = applicationContext.getBean("retrievalCache");
+            return new long[] {
+                (long) cache.getClass().getMethod("hits").invoke(cache),
+                (long) cache.getClass().getMethod("misses").invoke(cache) };
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** 1-minute system load average, recorded so latency runs can be checked for contention. */
+    private static double loadAverage() {
+        return java.lang.management.ManagementFactory.getOperatingSystemMXBean().getSystemLoadAverage();
+    }
+
     private Map<String, Object> config(int passes) {
         Map<String, Object> c = new LinkedHashMap<>();
         String emb = env.getProperty("spring.ai.model.embedding", "openai");
@@ -236,6 +273,7 @@ class RagBenchmarkTest {
         c.put("os", System.getProperty("os.name") + " " + System.getProperty("os.arch"));
         c.put("cpus", Runtime.getRuntime().availableProcessors());
         c.put("retrievalPasses", passes);
+        c.put("loadAverageAtStart", loadAverage());
         return c;
     }
 
