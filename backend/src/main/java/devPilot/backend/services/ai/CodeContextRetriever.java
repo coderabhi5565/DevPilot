@@ -25,6 +25,8 @@ public class CodeContextRetriever {
     private final String embeddingNamespace;
     private final boolean hybrid;
     private final int candidates;
+    /** Encodes the retrieval settings into the result cache key, e.g. "h1-c40-k8". */
+    private final String resultNamespace;
 
     public CodeContextRetriever(
             EmbeddingModel embeddingModel,
@@ -42,16 +44,17 @@ public class CodeContextRetriever {
         this.embeddingNamespace = embeddingNamespace;
         this.hybrid = hybrid;
         this.candidates = Math.max(RagSettings.TOP_K_CHUNKS, candidates);
+        this.resultNamespace = "h" + (hybrid ? 1 : 0) + "-c" + this.candidates + "-k" + RagSettings.TOP_K_CHUNKS;
     }
 
     public RetrievedContext retrieve(UUID repositoryId, String question) {
         String repoId = repositoryId.toString();
-        List<Document> cached = cache.getResults(repoId, question);
+        List<Document> cached = cache.getResults(repoId, resultNamespace, question);
         if (cached != null) {
             return toContext(cached);
         }
         List<Document> documents = search(repoId, question, embed(question));
-        cache.putResults(repoId, question, documents);
+        cache.putResults(repoId, resultNamespace, question, documents);
         return toContext(documents);
     }
 
