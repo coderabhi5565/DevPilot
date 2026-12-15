@@ -3,6 +3,7 @@ package devPilot.backend.services;
 import java.util.List;
 import java.util.UUID;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -44,12 +45,16 @@ public class ChatService {
     private final ChatStreamHandler chatStreamHandler;
     private final CitationMapper citationMapper;
 
+    @Value("${app.embedding.model-id}")
+    private String embeddingModelId;
+
     @Transactional
     public ChatSessionResponse createSession(UUID userId, CreateChatSessionRequest request) {
         Repository repo = repoService.requireOwned(request.repositoryId(), userId);
         if (repo.getIndexStatus() != IndexStatus.READY) {
             throw new BadRequestException("Repository must be indexed before chatting");
         }
+        requireCompatibleEmbeddings(repo);
 
         String title = request.title() != null && !request.title().isBlank()
                 ? request.title()
@@ -95,6 +100,7 @@ public class ChatService {
         if (repo.getIndexStatus() != IndexStatus.READY) {
             throw new BadRequestException("Repository is not ready for chat");
         }
+        requireCompatibleEmbeddings(repo);
 
         // 2. Persist the user's message
         ChatMessage userMessage = chatMessageRepository.save(ChatMessage.builder()
@@ -117,6 +123,15 @@ public class ChatService {
                 retrievedContext.citations(),
                 systemPrompt,
                 userPrompt);
+    }
+
+    /** Vectors from a different embedding model live in a different space; refuse instead of returning junk. */
+    private void requireCompatibleEmbeddings(Repository repo) {
+        String indexedWith = repo.getEmbeddingModel();
+        if (indexedWith != null && !indexedWith.equals(embeddingModelId)) {
+            throw new BadRequestException("Repository was indexed with embedding model '" + indexedWith
+                    + "' but the server now uses '" + embeddingModelId + "'. Re-index the repository.");
+        }
     }
 
     private ChatSessionResponse toSessionResponse(ChatSession session) {

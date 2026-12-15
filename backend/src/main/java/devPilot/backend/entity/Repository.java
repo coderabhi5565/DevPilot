@@ -81,6 +81,10 @@ public class Repository {
     @Builder.Default
     private int filesProcessed = 0;
 
+    /** Embedding model (provider:name) that produced this repo's vectors; null = indexed before tracking. */
+    @Column(name = "embedding_model", length = 200)
+    private String embeddingModel;
+
     @Column(name = "error_message", columnDefinition = "TEXT")
     private String errorMessage;
 

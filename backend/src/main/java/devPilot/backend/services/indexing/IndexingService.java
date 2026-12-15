@@ -44,6 +44,9 @@ public class IndexingService {
     @Value("${app.indexing.max-file-bytes:102400}")
     private long maxFileBytes;
 
+    @Value("${app.embedding.model-id}")
+    private String embeddingModelId;
+
     public Repository startIndexing(UUID repoId, UUID userId) {
         Repository repo = repositoryRepository.findByIdAndUserId(repoId, userId)
                 .orElseThrow(() -> new NotFoundException("Repository not found"));
@@ -57,6 +60,7 @@ public class IndexingService {
         repo.setFilesTotal(0);
         repo.setChunkCount(0);
         repo.setErrorMessage(null);
+        repo.setEmbeddingModel(null);
         repo.setUpdatedAt(Instant.now());
         return repositoryRepository.save(repo);
     }
@@ -173,6 +177,7 @@ public class IndexingService {
             repo.setFilesProcessed(processedFiles);
             repo.setChunkCount(totalChunks);
             repo.setIndexedAt(Instant.now());
+            repo.setEmbeddingModel(embeddingModelId);
             repo.setErrorMessage(null);
             repo.setUpdatedAt(Instant.now());
             repositoryRepository.save(repo);
