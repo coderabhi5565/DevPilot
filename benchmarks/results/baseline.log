@@ -1,0 +1,375 @@
+11:03:56.755 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [devPilot.backend.bench.RagBenchmarkTest]: RagBenchmarkTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:03:56.819 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration devPilot.backend.BackendApplication for test class devPilot.backend.bench.RagBenchmarkTest
+11:03:56.867 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [devPilot.backend.bench.RagBenchmarkTest]: RagBenchmarkTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:03:56.868 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration devPilot.backend.BackendApplication for test class devPilot.backend.bench.RagBenchmarkTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-12-15T11:03:57.076+05:30  INFO 22873 --- [devpilot] [           main] d.backend.bench.RagBenchmarkTest         : Starting RagBenchmarkTest using Java 21.0.13.1 with PID 22873 (started by abhinavgupta in /Users/abhinavgupta/Downloads/devPilot-master/benchmarks/.worktrees/baseline/backend)
+2026-12-15T11:03:57.077+05:30  INFO 22873 --- [devpilot] [           main] d.backend.bench.RagBenchmarkTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-15T11:03:57.721+05:30  INFO 22873 --- [devpilot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-15T11:03:57.825+05:30  INFO 22873 --- [devpilot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 98 ms. Found 4 JPA repository interfaces.
+2026-12-15T11:03:58.177+05:30  INFO 22873 --- [devpilot] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-15T11:03:58.203+05:30  INFO 22873 --- [devpilot] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-12-15T11:03:58.395+05:30  INFO 22873 --- [devpilot] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-15T11:03:58.410+05:30  INFO 22873 --- [devpilot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-15T11:03:58.516+05:30  INFO 22873 --- [devpilot] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@32e7df65
+2026-12-15T11:03:58.516+05:30  INFO 22873 --- [devpilot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-15T11:03:58.555+05:30  INFO 22873 --- [devpilot] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5434/devpilot]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.16
+	Default catalog/schema: devpilot/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-15T11:03:59.130+05:30  INFO 22873 --- [devpilot] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-15T11:03:59.187+05:30  WARN 22873 --- [devpilot] [           main] org.hibernate.orm.jdbc.warn              : HHH000247: ErrorCode: 0, SQLState: 00000
+2026-12-15T11:03:59.187+05:30  WARN 22873 --- [devpilot] [           main] org.hibernate.orm.jdbc.warn              : constraint "ukf8titxlx9r2jt91g1tdlyqwfd" of relation "repositories" does not exist, skipping
+2026-12-15T11:03:59.190+05:30  WARN 22873 --- [devpilot] [           main] org.hibernate.orm.jdbc.warn              : HHH000247: ErrorCode: 0, SQLState: 00000
+2026-12-15T11:03:59.190+05:30  WARN 22873 --- [devpilot] [           main] org.hibernate.orm.jdbc.warn              : constraint "ukg9s8emobrgjmob2ty2va0l354" of relation "users" does not exist, skipping
+2026-12-15T11:03:59.193+05:30  INFO 22873 --- [devpilot] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15T11:03:59.245+05:30  INFO 22873 --- [devpilot] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-15T11:03:59.791+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.v.pgvector.PgVectorStore           : Using the vector table name: vector_store. Is empty: false
+2026-12-15T11:03:59.793+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.v.pgvector.PgVectorStore           : Initializing PGVectorStore schema for table: vector_store in schema: public
+2026-12-15T11:03:59.793+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.v.pgvector.PgVectorStore           : vectorTableValidationsEnabled false
+2026-12-15T11:04:00.270+05:30  INFO 22873 --- [devpilot] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-15T11:04:00.480+05:30  INFO 22873 --- [devpilot] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-15T11:04:00.518+05:30  INFO 22873 --- [devpilot] [           main] d.backend.bench.RagBenchmarkTest         : Started RagBenchmarkTest in 3.613 seconds (process running for 4.316)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/abhinavgupta/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-15T11:04:01.256+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:01.258+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:01.266+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:01.267+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:01.268+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:01.270+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:01.272+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:01.281+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 7 chunks.
+2026-12-15T11:04:01.380+05:30 ERROR 22873 --- [devpilot] [           main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+2026-12-15T11:04:02.129+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:02.135+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:02.137+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:02.138+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:02.141+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 19 chunks.
+2026-12-15T11:04:03.224+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 11 chunks.
+2026-12-15T11:04:03.226+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 9 chunks.
+2026-12-15T11:04:03.227+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:03.229+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:03.235+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:04:03.957+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:03.958+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:04.654+05:30  INFO 22873 --- [devpilot] [           main] d.b.services.indexing.IndexingService    : Indexed 34 files (113 chunks) for pallets/itsdangerous
+[bench] indexed pallets/itsdangerous files=34 chunks=113
+2026-12-15T11:04:04.696+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:04.698+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:04.698+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:04.753+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 30 chunks.
+2026-12-15T11:04:06.114+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 80 chunks.
+2026-12-15T11:04:08.566+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 54 chunks.
+2026-12-15T11:04:10.753+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:10.761+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:10.766+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 14 chunks.
+2026-12-15T11:04:10.768+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:10.770+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 7 chunks.
+2026-12-15T11:04:11.991+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:11.992+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:11.993+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:11.994+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:12.001+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 55 chunks.
+2026-12-15T11:04:14.656+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:14.658+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:14.658+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:14.660+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 15 chunks.
+2026-12-15T11:04:14.666+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:14.667+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 18 chunks.
+2026-12-15T11:04:17.050+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:17.051+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:17.051+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:17.057+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:17.058+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:17.058+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:17.059+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:17.060+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:17.067+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 9 chunks.
+2026-12-15T11:04:18.475+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 51 chunks.
+2026-12-15T11:04:21.162+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:21.183+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 118 chunks.
+2026-12-15T11:04:26.179+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:26.180+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:04:26.181+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:26.196+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 81 chunks.
+2026-12-15T11:04:28.653+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:28.654+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:28.655+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:28.667+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 32 chunks.
+2026-12-15T11:04:29.858+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 7 chunks.
+2026-12-15T11:04:29.862+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 35 chunks.
+2026-12-15T11:04:31.123+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 28 chunks.
+2026-12-15T11:04:31.131+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 26 chunks.
+2026-12-15T11:04:32.586+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:32.594+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 10 chunks.
+2026-12-15T11:04:32.597+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 20 chunks.
+2026-12-15T11:04:33.576+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:04:33.577+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:33.578+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:33.579+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:33.580+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:33.586+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:04:34.384+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 10 chunks.
+2026-12-15T11:04:34.386+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:34.387+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:34.394+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:34.395+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:34.396+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:34.414+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:34.417+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:35.148+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 23 chunks.
+2026-12-15T11:04:35.148+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:35.149+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:35.153+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:35.959+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:35.960+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 11 chunks.
+2026-12-15T11:04:35.964+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:04:35.966+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 34 chunks.
+2026-12-15T11:04:37.624+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 17 chunks.
+2026-12-15T11:04:37.626+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 33 chunks.
+2026-12-15T11:04:38.679+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 60 chunks.
+2026-12-15T11:04:40.020+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:40.022+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:40.298+05:30  INFO 22873 --- [devpilot] [           main] d.b.services.indexing.IndexingService    : Indexed 109 files (1105 chunks) for gin-gonic/gin
+[bench] indexed gin-gonic/gin files=109 chunks=1105
+2026-12-15T11:04:40.343+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:04:40.344+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:40.345+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:40.345+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:40.346+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:40.350+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:40.351+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 14 chunks.
+2026-12-15T11:04:41.000+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:41.003+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 15 chunks.
+2026-12-15T11:04:41.005+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 9 chunks.
+2026-12-15T11:04:41.009+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:41.634+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:41.635+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 7 chunks.
+2026-12-15T11:04:41.639+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:41.640+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:41.640+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:41.644+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.243+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.244+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.249+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:42.250+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.255+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.260+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.265+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:42.266+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:42.982+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.982+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:42.987+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:42.988+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.989+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:42.989+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.994+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:42.995+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:43.000+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:43.001+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:43.001+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:43.876+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:43.876+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:43.877+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:43.880+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:43.881+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:43.881+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:43.884+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 19 chunks.
+2026-12-15T11:04:44.752+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:44.752+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:44.753+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:44.755+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 17 chunks.
+2026-12-15T11:04:44.761+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 38 chunks.
+2026-12-15T11:04:45.907+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 20 chunks.
+2026-12-15T11:04:45.909+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:45.910+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:45.912+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:04:46.715+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:46.718+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:04:46.719+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:04:46.720+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 22 chunks.
+2026-12-15T11:04:47.692+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:47.692+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:47.696+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:47.696+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:47.696+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:47.697+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:47.701+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:47.701+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:04:47.705+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:47.706+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:48.421+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:48.422+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:48.422+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:48.426+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:48.427+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:48.427+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:48.428+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:48.432+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:48.433+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:48.434+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 11 chunks.
+2026-12-15T11:04:49.541+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 13 chunks.
+2026-12-15T11:04:49.543+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:49.544+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:04:49.545+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:49.549+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 34 chunks.
+2026-12-15T11:04:51.434+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:04:51.437+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 18 chunks.
+2026-12-15T11:04:51.439+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 7 chunks.
+2026-12-15T11:04:51.440+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:04:51.444+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 33 chunks.
+2026-12-15T11:04:53.652+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 23 chunks.
+2026-12-15T11:04:53.656+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 30 chunks.
+2026-12-15T11:04:59.311+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 25 chunks.
+2026-12-15T11:04:59.319+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 35 chunks.
+2026-12-15T11:05:05.985+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:05.990+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:05.991+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:05.992+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:06.000+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:06.003+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:06.004+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:06.005+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:06.005+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:07.866+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:07.868+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:07.870+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:05:07.872+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:05:07.873+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:07.882+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:07.883+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:05:07.884+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:07.885+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:12.406+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:05:12.410+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:12.412+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:12.413+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:12.431+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:12.434+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:05:12.436+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:12.437+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:12.439+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:16.472+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:16.474+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 10 chunks.
+2026-12-15T11:05:16.476+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 16 chunks.
+2026-12-15T11:05:16.477+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:05:21.493+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:05:21.497+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 14 chunks.
+2026-12-15T11:05:21.498+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:21.504+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 13 chunks.
+2026-12-15T11:05:26.091+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 9 chunks.
+2026-12-15T11:05:26.092+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 12 chunks.
+2026-12-15T11:05:26.094+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 19 chunks.
+2026-12-15T11:05:31.138+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 43 chunks.
+2026-12-15T11:05:35.828+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:35.829+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:05:35.830+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:35.830+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:35.834+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:35.834+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:05:40.303+05:30  INFO 22873 --- [devpilot] [           main] d.b.services.indexing.IndexingService    : Indexed 193 files (946 chunks) for expressjs/express
+[bench] indexed expressjs/express files=193 chunks=946
+2026-12-15T11:05:40.410+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:40.411+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:40.412+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:40.418+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:40.419+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:40.419+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:40.420+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:40.421+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:05:44.903+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:44.904+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:44.904+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:44.909+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:44.910+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:44.910+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:44.916+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:44.916+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:44.917+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:44.923+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:44.923+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:49.738+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:49.739+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:49.746+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:49.747+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:49.747+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:49.748+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:49.753+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:49.754+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:49.757+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:49.758+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:49.758+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:50.942+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:50.950+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:05:50.958+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:05:50.967+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 10 chunks.
+2026-12-15T11:05:50.967+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:50.974+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:05:56.096+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:05:56.114+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 67 chunks.
+2026-12-15T11:06:05.652+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:06:05.673+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 44 chunks.
+2026-12-15T11:06:11.595+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 15 chunks.
+2026-12-15T11:06:11.596+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 17 chunks.
+2026-12-15T11:06:15.023+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 7 chunks.
+2026-12-15T11:06:15.024+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:06:15.037+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 28 chunks.
+2026-12-15T11:06:19.695+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:06:19.697+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 10 chunks.
+2026-12-15T11:06:19.699+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 12 chunks.
+2026-12-15T11:06:19.700+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:06:24.257+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 43 chunks.
+2026-12-15T11:06:28.825+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 27 chunks.
+2026-12-15T11:06:28.829+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 34 chunks.
+2026-12-15T11:06:30.496+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 18 chunks.
+2026-12-15T11:06:30.503+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 9 chunks.
+2026-12-15T11:06:30.504+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 12 chunks.
+2026-12-15T11:06:31.502+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:06:31.503+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 9 chunks.
+2026-12-15T11:06:31.507+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 11 chunks.
+2026-12-15T11:06:31.507+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:06:32.356+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:06:33.018+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:06:33.029+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 67 chunks.
+2026-12-15T11:06:35.435+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 35 chunks.
+2026-12-15T11:06:36.600+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 26 chunks.
+2026-12-15T11:06:36.608+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 11 chunks.
+2026-12-15T11:06:38.030+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 2 chunks.
+2026-12-15T11:06:38.032+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 13 chunks.
+2026-12-15T11:06:38.033+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 5 chunks.
+2026-12-15T11:06:38.034+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 12 chunks.
+2026-12-15T11:06:39.065+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:06:39.066+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:06:39.068+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 10 chunks.
+2026-12-15T11:06:39.068+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 3 chunks.
+2026-12-15T11:06:39.075+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 6 chunks.
+2026-12-15T11:06:39.077+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 15 chunks.
+2026-12-15T11:06:40.359+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 13 chunks.
+2026-12-15T11:06:40.365+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 10 chunks.
+2026-12-15T11:06:40.367+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 8 chunks.
+2026-12-15T11:06:41.594+05:30  INFO 22873 --- [devpilot] [           main] o.s.a.transformer.splitter.TextSplitter  : Splitting up document into 4 chunks.
+2026-12-15T11:06:41.809+05:30  INFO 22873 --- [devpilot] [           main] d.b.services.indexing.IndexingService    : Indexed 145 files (821 chunks) for pallets/flask
+[bench] indexed pallets/flask files=145 chunks=821
+[bench] wrote /Users/abhinavgupta/Downloads/devPilot-master/benchmarks/results/baseline.json

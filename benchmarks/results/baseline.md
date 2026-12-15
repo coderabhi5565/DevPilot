@@ -1,7 +1,7 @@
 # Benchmark results: baseline
 
 - Git SHA: fc28440
-- Timestamp: 2026-12-15T05:19:34.877610Z
+- Timestamp: 2026-12-15T05:34:00.852813Z
 - embeddingProvider: ollama
 - embeddingModel: nomic-embed-text
 - chatProvider: ollama
@@ -16,11 +16,11 @@
 
 | Repo | Commit | Files indexed | Chunks | Index time (s) |
 |---|---|---|---|---|
-| pallets/itsdangerous | 096c8d4 | 34 | 113 | 3.4 |
-| gin-gonic/gin | 75ccf94 | 109 | 1105 | 23.0 |
-| expressjs/express | 1faf228 | 193 | 946 | 20.2 |
-| pallets/flask | ab81496 | 145 | 821 | 18.0 |
-| **Total** |  | 481 | 2985 | 64.7 |
+| pallets/itsdangerous | 096c8d4 | 34 | 113 | 3.5 |
+| gin-gonic/gin | 75ccf94 | 109 | 1105 | 35.6 |
+| expressjs/express | 1faf228 | 193 | 946 | 60.0 |
+| pallets/flask | ab81496 | 145 | 821 | 61.4 |
+| **Total** |  | 481 | 2985 | 160.5 |
 
 Rows in vector_store: 2985
 
@@ -38,12 +38,12 @@ Rows in vector_store: 2985
 
 ## Latency
 
-| Metric | p50 (ms) | p95 (ms) | samples |
-|---|---|---|---|
-| Retrieval (cold) | 22.3 | 25.6 | 40 |
-| Retrieval (repeat) | 37.1 | 45.8 | 80 |
-| Time to first token | 2463.8 | 2962.5 | 20 |
-| Retrieval part of TTFT flow | 46.0 | 121.9 | 20 |
+| Metric | p50 (ms) | p95 (ms) | max (ms) | samples |
+|---|---|---|---|---|
+| Retrieval, first ask (pass 1) | 33.1 | 44.0 | 51.2 | 40 |
+| Retrieval, repeated ask (passes 2+) | 30.8 | 36.9 | 50.3 | 80 |
+| Time to first token | 1094.0 | 4020.7 | 4117.2 | 20 |
+| Retrieval part of TTFT flow | 48.4 | 117.2 | 125.0 | 20 |
 
 ## Citations
 
