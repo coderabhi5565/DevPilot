@@ -6,27 +6,48 @@ import java.util.stream.Collectors;
 
 import org.springframework.ai.document.Document;
 import org.springframework.ai.embedding.EmbeddingModel;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import lombok.RequiredArgsConstructor;
-
 /**
- * RAG retrieval step: embed the question, then find the repository's closest code chunks.
+ * RAG retrieval step. Hybrid by default: the repository's nearest chunks by embedding and
+ * its best full-text matches (exact identifiers, file names) are fused with reciprocal
+ * rank fusion, and the top {@link RagSettings#TOP_K_CHUNKS} go to the prompt.
  */
 @Service
-@RequiredArgsConstructor
 public class CodeContextRetriever {
     private static final String NO_MATCHES = "(no matching code chunks found)";
 
     private final EmbeddingModel embeddingModel;
     private final ChunkSearchRepository chunkSearch;
     private final CitationMapper citationMapper;
+    private final boolean hybrid;
+    private final int candidates;
+
+    public CodeContextRetriever(
+            EmbeddingModel embeddingModel,
+            ChunkSearchRepository chunkSearch,
+            CitationMapper citationMapper,
+            @Value("${app.retrieval.hybrid:true}") boolean hybrid,
+            @Value("${app.retrieval.candidates:40}") int candidates) {
+        this.embeddingModel = embeddingModel;
+        this.chunkSearch = chunkSearch;
+        this.citationMapper = citationMapper;
+        this.hybrid = hybrid;
+        this.candidates = Math.max(RagSettings.TOP_K_CHUNKS, candidates);
+    }
 
     public RetrievedContext retrieve(UUID repositoryId, String question) {
+        String repoId = repositoryId.toString();
         float[] queryEmbedding = embeddingModel.embed(question);
-        List<Document> documents = chunkSearch.vectorSearch(
-                repositoryId.toString(), queryEmbedding, RagSettings.TOP_K_CHUNKS);
-        return toContext(documents);
+        if (!hybrid) {
+            return toContext(chunkSearch.vectorSearch(repoId, queryEmbedding, RagSettings.TOP_K_CHUNKS));
+        }
+        List<Document> semantic = chunkSearch.vectorSearch(repoId, queryEmbedding, candidates);
+        List<Document> keyword = chunkSearch.keywordSearch(repoId, KeywordQuery.fromQuestion(question), candidates);
+        List<Document> fused = RankFusion.fuse(
+                List.of(semantic, keyword), Document::getId, RankFusion.DEFAULT_K, RagSettings.TOP_K_CHUNKS);
+        return toContext(fused);
     }
 
     private RetrievedContext toContext(List<Document> documents) {
