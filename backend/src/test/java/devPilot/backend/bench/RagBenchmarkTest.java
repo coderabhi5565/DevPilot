@@ -201,7 +201,8 @@ class RagBenchmarkTest {
                 String user = promptBuilder.userPrompt(ctx.contextText(), q.get("question").asString());
                 firstToken(system, user);
                 double ttftMs = (System.nanoTime() - t0) / 1e6;
-                samples.add(Map.of("id", q.get("id").asString(), "retrievalMs", retrievalMs, "ttftMs", ttftMs));
+                samples.add(Map.of("id", q.get("id").asString(), "retrievalMs", retrievalMs, "ttftMs", ttftMs,
+                        "promptChars", system.length() + user.length()));
             }
             return Map.of("warmupMs", warmupMs, "samples", samples);
         } catch (Exception e) {
