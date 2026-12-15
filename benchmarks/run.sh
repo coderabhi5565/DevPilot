@@ -6,7 +6,8 @@
 # in from the current tree, so old commits are measured with the same methodology.
 # Then: fetch pinned repos, start Postgres (+ Redis if defined), flush Redis, index + evaluate
 # via the real backend beans, and render benchmarks/results/<label>.{json,md,log}.
-# AI provider/model come from the repo-root .env (see .env.example).
+# AI provider/model and DB_URL come from the repo-root .env (see .env.example).
+# REDIS_CONTAINER overrides the Redis container that is flushed (default devpilot-redis).
 set -euo pipefail
 LABEL="${1:?usage: benchmarks/run.sh <label> [git-ref] [extra -D flags]}"; shift
 REF="${1:-HEAD}"; [ $# -gt 0 ] && shift
@@ -18,8 +19,9 @@ mkdir -p "$RESULTS"
 
 "$ROOT/benchmarks/fetch_repos.sh"
 docker compose -f "$ROOT/docker-compose.yml" up -d --wait
-if docker ps --format '{{.Names}}' | grep -qx devpilot-redis; then
-  docker exec devpilot-redis redis-cli FLUSHALL > /dev/null   # measure from a cold cache
+REDIS_CONTAINER="${REDIS_CONTAINER:-devpilot-redis}"
+if docker ps --format '{{.Names}}' | grep -qx "$REDIS_CONTAINER"; then
+  docker exec "$REDIS_CONTAINER" redis-cli FLUSHALL > /dev/null   # measure from a cold cache
 fi
 
 git -C "$ROOT" worktree remove --force "$WT" 2>/dev/null || true
