@@ -14,7 +14,7 @@ import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Direct SQL over Spring AI's {@code vector_store} table, scoped to one repository through
- * the generated, btree-indexed {@code repo_id} column (see {@link VectorStoreSchemaInitializer}).
+ * the generated, btree-indexed {@code repo_id} column (created by Flyway migration V5).
  *
  * <p>Why not {@code VectorStore.similaritySearch}: it applies the repo filter as a jsonpath
  * predicate on the {@code json} metadata after the HNSW scan, so with many repos in one table
