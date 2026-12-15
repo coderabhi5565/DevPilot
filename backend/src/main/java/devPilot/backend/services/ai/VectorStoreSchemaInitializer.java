@@ -23,12 +23,20 @@ public class VectorStoreSchemaInitializer {
         "CREATE INDEX IF NOT EXISTS vector_store_repo_id_idx ON vector_store (repo_id)",
         // Full-text index over chunk text for keyword/identifier matching. 'simple' config
         // (no stemming, no stop words) suits code. The second tsvector splits camelCase
-        // (ClientIP -> Client IP) so both the whole identifier and its parts match;
-        // snake_case is already split by the parser.
-        "ALTER TABLE vector_store ADD COLUMN IF NOT EXISTS content_tsv tsvector "
+        // (ClientIP -> Client IP) so both the whole identifier and its parts match.
+        // The third splits path separators and punctuation (lib/router/layer.js -> lib router
+        // layer js) so file headers in chunks are searchable by their components. The parser
+        // alone would emit a whole path as one token. The column is named search_tsv, not
+        // content_tsv, because ADD COLUMN IF NOT EXISTS would keep an old expression on
+        // existing tables.
+        "ALTER TABLE vector_store ADD COLUMN IF NOT EXISTS search_tsv tsvector "
                 + "GENERATED ALWAYS AS (to_tsvector('simple', coalesce(content, '')) || "
-                + "to_tsvector('simple', regexp_replace(coalesce(content, ''), '([a-z0-9])([A-Z])', '\\1 \\2', 'g'))) STORED",
-        "CREATE INDEX IF NOT EXISTS vector_store_content_tsv_idx ON vector_store USING gin (content_tsv)",
+                + "to_tsvector('simple', regexp_replace(coalesce(content, ''), '([a-z0-9])([A-Z])', '\\1 \\2', 'g')) || "
+                + "to_tsvector('simple', regexp_replace(coalesce(content, ''), '[/._-]', ' ', 'g'))) STORED",
+        "CREATE INDEX IF NOT EXISTS vector_store_search_tsv_idx ON vector_store USING gin (search_tsv)",
+        // Replaced by search_tsv above; dropping the column also drops its index.
+        "DROP INDEX IF EXISTS vector_store_content_tsv_idx",
+        "ALTER TABLE vector_store DROP COLUMN IF EXISTS content_tsv",
     };
 
     private final JdbcTemplate jdbc;

@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
 /**
  * Turns a natural-language question into a Postgres {@code to_tsquery('simple', ...)} string.
  *
- * <p>Identifiers are split the same way the indexed {@code content_tsv} column splits them:
+ * <p>Identifiers are split the same way the indexed {@code search_tsv} column splits them:
  * camelCase gets a word break ({@code ClientIP} gives {@code client}, {@code ip}) and the full
  * identifier is kept as well; snake_case is split by the Postgres parser itself.
  * Stop words are dropped and the remaining terms are OR-ed, so ranking ({@code ts_rank_cd})
