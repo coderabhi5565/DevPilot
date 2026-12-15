@@ -6,6 +6,14 @@ DevPilot lets a signed-in GitHub user ask questions about their own repositories
 
 Paths in this document are relative to the repository root unless stated otherwise. Backend Java paths are under `backend/src/main/java/devPilot/backend/`, abbreviated `BE/` in the flow notes below.
 
+## Status in this fork
+
+This document describes the **original** code at commit `d55b3b5` unless a note says otherwise. This fork (branch `feat/rag-improvements`) has since changed these items; see `docs/REPORT.md` for the commits and measurements:
+
+- Fixed: no `application.properties` (now env-driven, see `.env.example`), non-executable `mvnw`, the shared `RestClient.Builder` bug, missing line numbers in citations, header only in the first chunk, fixed-size windows (now declaration-aware chunks), pure vector search (now hybrid with full-text + RRF), the post-HNSW repo filter (now a generated, indexed `repo_id` column), the whole-table delete on re-index, and the ignored `truncated` flag (now logged as a warning).
+- Added: Redis caching of query embeddings and retrieval results (section 6 below describes the original, which had none), Ollama as an alternative provider, and the benchmark harness in `benchmarks/`.
+- Not changed: everything under the "Chat", "Security and errors" and the stuck-`INDEXING` items in section 8, and the Next.js client.
+
 ## 2. Architecture
 
 ```
