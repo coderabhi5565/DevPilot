@@ -1,0 +1,530 @@
+{
+  "label" : "baseline",
+  "gitSha" : "fc28440",
+  "timestamp" : "2026-12-15T05:19:34.877610Z",
+  "config" : {
+    "embeddingProvider" : "ollama",
+    "embeddingModel" : "nomic-embed-text",
+    "chatProvider" : "ollama",
+    "chatModel" : "qwen3:4b",
+    "topK" : 8,
+    "os" : "Mac OS X aarch64",
+    "cpus" : 10,
+    "retrievalPasses" : 3
+  },
+  "index" : {
+    "repos" : [ {
+      "repo" : "pallets/itsdangerous",
+      "commit" : "096c8d42545d3b68ea21a4f890fb2b2d8979c0bd",
+      "indexSeconds" : 3.426754959,
+      "filesTotal" : 34,
+      "chunks" : 113
+    }, {
+      "repo" : "gin-gonic/gin",
+      "commit" : "75ccf94d605a05fe24817fc2f166f6f2959d5cea",
+      "indexSeconds" : 22.977663334,
+      "filesTotal" : 109,
+      "chunks" : 1105
+    }, {
+      "repo" : "expressjs/express",
+      "commit" : "1faf228935aa0a13111f92c28ee795be64ce3f0f",
+      "indexSeconds" : 20.237342667,
+      "filesTotal" : 193,
+      "chunks" : 946
+    }, {
+      "repo" : "pallets/flask",
+      "commit" : "ab8149664182b662453a563161aa89013c806dc9",
+      "indexSeconds" : 18.042240833,
+      "filesTotal" : 145,
+      "chunks" : 821
+    } ],
+    "vectorRows" : 2985
+  },
+  "retrieval" : {
+    "questions" : [ {
+      "id" : "itsdangerous-01",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/itsdangerous/signer.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/signer.py", "src/itsdangerous/serializer.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 23.896625, 22.575083, 45.409542 ],
+      "citations" : 2,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-02",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/itsdangerous/signer.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/signer.py", "tests/test_itsdangerous/test_serializer.py", "src/itsdangerous/timed.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 20.979083, 24.088542, 43.785542 ],
+      "citations" : 3,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-03",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/itsdangerous/timed.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/timed.py", "tests/test_itsdangerous/test_timed.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 19.084875, 23.278166, 43.149125 ],
+      "citations" : 2,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-04",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/itsdangerous/timed.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/timed.py", "src/itsdangerous/exc.py", "tests/test_itsdangerous/test_timed.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 19.975083, 27.115625, 41.339667 ],
+      "citations" : 3,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-05",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/itsdangerous/url_safe.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/serializer.py", "src/itsdangerous/url_safe.py", "tests/test_itsdangerous/test_serializer.py" ],
+      "rank" : 2,
+      "latencyMs" : [ 20.032334, 27.002875, 41.022584 ],
+      "citations" : 3,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-06",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/itsdangerous/serializer.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/exc.py", "tests/test_itsdangerous/test_serializer.py", "src/itsdangerous/serializer.py", "src/itsdangerous/url_safe.py", "src/itsdangerous/timed.py" ],
+      "rank" : 3,
+      "latencyMs" : [ 19.985833, 24.458667, 37.950166 ],
+      "citations" : 5,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-07",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/itsdangerous/serializer.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/serializer.py", "src/itsdangerous/timed.py", "tests/test_itsdangerous/test_serializer.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 19.945333, 26.296, 37.326459 ],
+      "citations" : 3,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-08",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/itsdangerous/signer.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/timed.py", "src/itsdangerous/signer.py", "src/itsdangerous/serializer.py", "tests/test_itsdangerous/test_signer.py" ],
+      "rank" : 2,
+      "latencyMs" : [ 20.295667, 28.631042, 38.087459 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-09",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/itsdangerous/encoding.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/url_safe.py", "src/itsdangerous/serializer.py", "src/itsdangerous/__init__.py", "src/itsdangerous/encoding.py", "src/itsdangerous/timed.py", "requirements/dev.txt" ],
+      "rank" : 4,
+      "latencyMs" : [ 20.987416, 30.584708, 39.235125 ],
+      "citations" : 6,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "itsdangerous-10",
+      "repo" : "pallets/itsdangerous",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/itsdangerous/exc.py" ],
+      "retrievedFiles" : [ "src/itsdangerous/exc.py", "src/itsdangerous/timed.py", "src/itsdangerous/serializer.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 19.686292, 27.9845, 32.01825 ],
+      "citations" : 3,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-01",
+      "repo" : "pallets/flask",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/flask/sansio/app.py" ],
+      "retrievedFiles" : [ "src/flask/app.py", "src/flask/sansio/app.py", "src/flask/sansio/scaffold.py", "tests/test_logging.py", "tests/test_user_error_handler.py", "tests/test_basic.py" ],
+      "rank" : 2,
+      "latencyMs" : [ 21.963875, 38.735125, 37.175833 ],
+      "citations" : 6,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-02",
+      "repo" : "pallets/flask",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/flask/sansio/app.py" ],
+      "retrievedFiles" : [ "src/flask/sansio/app.py", "src/flask/app.py", "src/flask/sansio/scaffold.py", "tests/test_basic.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 23.023083, 38.122625, 37.098583 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-03",
+      "repo" : "pallets/flask",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/flask/cli.py" ],
+      "retrievedFiles" : [ "src/flask/cli.py", "src/flask/app.py", "tests/test_instance_config.py", "src/flask/sansio/app.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 25.644708, 34.639167, 37.741542 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-04",
+      "repo" : "pallets/flask",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/flask/config.py" ],
+      "retrievedFiles" : [ "src/flask/config.py", "src/flask/cli.py", "src/flask/app.py", "tests/test_cli.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 24.379042, 45.780292, 38.22975 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-05",
+      "repo" : "pallets/flask",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/flask/helpers.py" ],
+      "retrievedFiles" : [ "src/flask/app.py", "tests/test_helpers.py", "src/flask/sansio/app.py", "tests/test_cli.py", "src/flask/helpers.py", "tests/test_basic.py", "src/flask/cli.py" ],
+      "rank" : 5,
+      "latencyMs" : [ 23.066625, 42.7715, 37.951208 ],
+      "citations" : 7,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-06",
+      "repo" : "pallets/flask",
+      "kind" : "identifier",
+      "groundTruth" : [ "src/flask/helpers.py" ],
+      "retrievedFiles" : [ "src/flask/helpers.py", "src/flask/sansio/app.py", "src/flask/sansio/blueprints.py", "src/flask/wrappers.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 22.966875, 47.140208, 38.784583 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-07",
+      "repo" : "pallets/flask",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/flask/app.py" ],
+      "retrievedFiles" : [ "src/flask/app.py", "src/flask/views.py", "src/flask/helpers.py", "src/flask/sansio/app.py", "tests/test_views.py" ],
+      "rank" : 1,
+      "latencyMs" : [ 19.265917, 27.16975, 33.829 ],
+      "citations" : 5,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-08",
+      "repo" : "pallets/flask",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/flask/app.py" ],
+      "retrievedFiles" : [ "src/flask/helpers.py", "src/flask/app.py", "src/flask/views.py", "src/flask/json/__init__.py", "tests/test_basic.py" ],
+      "rank" : 2,
+      "latencyMs" : [ 23.773042, 31.517166, 36.83125 ],
+      "citations" : 5,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-09",
+      "repo" : "pallets/flask",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/flask/app.py" ],
+      "retrievedFiles" : [ "tests/test_logging.py", "src/flask/app.py", "src/flask/sansio/app.py", "tests/test_user_error_handler.py" ],
+      "rank" : 2,
+      "latencyMs" : [ 24.557666, 33.265958, 38.831334 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "flask-10",
+      "repo" : "pallets/flask",
+      "kind" : "conceptual",
+      "groundTruth" : [ "src/flask/helpers.py" ],
+      "retrievedFiles" : [ "tests/test_basic.py", "tests/type_check/typing_route.py", "src/flask/sessions.py", "examples/tutorial/tests/test_blog.py", "src/flask/helpers.py", "tests/test_signals.py" ],
+      "rank" : 5,
+      "latencyMs" : [ 22.1975, 33.443, 36.206791 ],
+      "citations" : 6,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-01",
+      "repo" : "gin-gonic/gin",
+      "kind" : "conceptual",
+      "groundTruth" : [ "gin.go" ],
+      "retrievedFiles" : [ "gin.go", "routes_test.go", "context.go" ],
+      "rank" : 1,
+      "latencyMs" : [ 23.844291, 34.656667, 36.179875 ],
+      "citations" : 3,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-02",
+      "repo" : "gin-gonic/gin",
+      "kind" : "conceptual",
+      "groundTruth" : [ "gin.go" ],
+      "retrievedFiles" : [ "routes_test.go", "gin.go", "tree.go", "docs/doc.md" ],
+      "rank" : 2,
+      "latencyMs" : [ 24.352709, 31.573583, 36.9315 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-03",
+      "repo" : "gin-gonic/gin",
+      "kind" : "identifier",
+      "groundTruth" : [ "context.go" ],
+      "retrievedFiles" : [ "gin.go", "docs/doc.md", "context.go", "context_test.go" ],
+      "rank" : 3,
+      "latencyMs" : [ 23.377959, 37.303583, 36.951917 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-04",
+      "repo" : "gin-gonic/gin",
+      "kind" : "identifier",
+      "groundTruth" : [ "context.go" ],
+      "retrievedFiles" : [ "context.go", "routergroup.go", "CHANGELOG.md", "recovery_test.go", "tree.go" ],
+      "rank" : 1,
+      "latencyMs" : [ 40.788833, 33.875792, 33.114834 ],
+      "citations" : 5,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-05",
+      "repo" : "gin-gonic/gin",
+      "kind" : "identifier",
+      "groundTruth" : [ "recovery.go" ],
+      "retrievedFiles" : [ "recovery.go", "docs/doc.md", "recovery_test.go", "tree.go", "gin.go", "routergroup_test.go", "routes_test.go" ],
+      "rank" : 1,
+      "latencyMs" : [ 22.916583, 33.9725, 36.853875 ],
+      "citations" : 7,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-06",
+      "repo" : "gin-gonic/gin",
+      "kind" : "identifier",
+      "groundTruth" : [ "mode.go" ],
+      "retrievedFiles" : [ "mode.go", "recovery_test.go", "mode_test.go", "routergroup_test.go", "binding/form_mapping.go", "debug_test.go" ],
+      "rank" : 1,
+      "latencyMs" : [ 18.310916, 26.34625, 33.76325 ],
+      "citations" : 6,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-07",
+      "repo" : "gin-gonic/gin",
+      "kind" : "conceptual",
+      "groundTruth" : [ "auth.go" ],
+      "retrievedFiles" : [ "auth.go", "auth_test.go" ],
+      "rank" : 1,
+      "latencyMs" : [ 20.458583, 36.508125, 40.369417 ],
+      "citations" : 2,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-08",
+      "repo" : "gin-gonic/gin",
+      "kind" : "conceptual",
+      "groundTruth" : [ "routergroup.go" ],
+      "retrievedFiles" : [ "routergroup.go", "ginS/gins.go", "docs/doc.md", "gin_test.go" ],
+      "rank" : 1,
+      "latencyMs" : [ 21.153792, 34.36525, 40.487125 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-09",
+      "repo" : "gin-gonic/gin",
+      "kind" : "identifier",
+      "groundTruth" : [ "context.go" ],
+      "retrievedFiles" : [ "response_writer.go", "context.go", "response_writer_test.go", "context_test.go", "logger.go", "recovery_test.go" ],
+      "rank" : 2,
+      "latencyMs" : [ 22.261125, 32.251667, 41.05625 ],
+      "citations" : 6,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "gin-10",
+      "repo" : "gin-gonic/gin",
+      "kind" : "conceptual",
+      "groundTruth" : [ "path.go" ],
+      "retrievedFiles" : [ "docs/doc.md", "gin_integration_test.go", "routes_test.go", "routergroup_test.go" ],
+      "rank" : null,
+      "latencyMs" : [ 22.128209, 37.332375, 38.987125 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-01",
+      "repo" : "expressjs/express",
+      "kind" : "conceptual",
+      "groundTruth" : [ "lib/router/layer.js" ],
+      "retrievedFiles" : [ "test/Router.js", "lib/router/index.js", "test/app.options.js", "lib/application.js", "test/app.router.js" ],
+      "rank" : null,
+      "latencyMs" : [ 25.234917, 31.223417, 40.193 ],
+      "citations" : 5,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-02",
+      "repo" : "expressjs/express",
+      "kind" : "identifier",
+      "groundTruth" : [ "lib/router/route.js" ],
+      "retrievedFiles" : [ "test/app.head.js", "test/express.static.js", "test/app.param.js", "test/req.stale.js", "test/res.sendFile.js", "test/app.use.js", "test/req.fresh.js", "test/app.options.js" ],
+      "rank" : null,
+      "latencyMs" : [ 23.905875, 51.408167, 39.178042 ],
+      "citations" : 8,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-03",
+      "repo" : "expressjs/express",
+      "kind" : "identifier",
+      "groundTruth" : [ "lib/utils.js" ],
+      "retrievedFiles" : [ "lib/utils.js", "test/req.query.js", "test/express.urlencoded.js", "test/express.text.js" ],
+      "rank" : 1,
+      "latencyMs" : [ 22.880875, 31.855625, 39.112334 ],
+      "citations" : 4,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-04",
+      "repo" : "expressjs/express",
+      "kind" : "conceptual",
+      "groundTruth" : [ "lib/request.js" ],
+      "retrievedFiles" : [ "test/req.ips.js", "lib/request.js", "test/req.hostname.js", "test/req.host.js", "test/req.ip.js" ],
+      "rank" : 2,
+      "latencyMs" : [ 25.082833, 34.963792, 39.351292 ],
+      "citations" : 5,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-05",
+      "repo" : "expressjs/express",
+      "kind" : "conceptual",
+      "groundTruth" : [ "lib/response.js" ],
+      "retrievedFiles" : [ "test/res.redirect.js", "test/express.static.js", "test/acceptance/vhost.js", "lib/response.js", "test/res.sendFile.js" ],
+      "rank" : 4,
+      "latencyMs" : [ 26.66575, 35.672125, 37.855458 ],
+      "citations" : 5,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-06",
+      "repo" : "expressjs/express",
+      "kind" : "identifier",
+      "groundTruth" : [ "lib/application.js" ],
+      "retrievedFiles" : [ "test/app.listen.js", "lib/application.js", "test/req.hostname.js", "test/req.host.js", "test/res.redirect.js", "test/req.ips.js", "test/acceptance/vhost.js", "examples/session/redis.js" ],
+      "rank" : 2,
+      "latencyMs" : [ 17.302334, 36.432625, 32.782584 ],
+      "citations" : 8,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-07",
+      "repo" : "expressjs/express",
+      "kind" : "conceptual",
+      "groundTruth" : [ "lib/view.js" ],
+      "retrievedFiles" : [ "test/res.render.js", "test/app.render.js", "lib/view.js", "lib/application.js", "examples/markdown/views/index.md", "examples/view-locals/index.js" ],
+      "rank" : 3,
+      "latencyMs" : [ 21.309375, 48.278292, 39.394375 ],
+      "citations" : 6,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-08",
+      "repo" : "expressjs/express",
+      "kind" : "identifier",
+      "groundTruth" : [ "lib/application.js" ],
+      "retrievedFiles" : [ "test/app.use.js", "test/express.static.js", "lib/application.js", "test/app.js", "test/app.render.js", "test/app.param.js" ],
+      "rank" : 3,
+      "latencyMs" : [ 21.377, 42.664375, 40.693375 ],
+      "citations" : 6,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-09",
+      "repo" : "expressjs/express",
+      "kind" : "conceptual",
+      "groundTruth" : [ "lib/utils.js" ],
+      "retrievedFiles" : [ "test/res.send.js", "lib/utils.js", "test/res.sendFile.js" ],
+      "rank" : 2,
+      "latencyMs" : [ 22.440917, 45.237958, 42.490834 ],
+      "citations" : 3,
+      "citationsWithLines" : 0
+    }, {
+      "id" : "express-10",
+      "repo" : "expressjs/express",
+      "kind" : "identifier",
+      "groundTruth" : [ "lib/response.js" ],
+      "retrievedFiles" : [ "test/req.is.js", "test/res.jsonp.js", "lib/response.js", "test/res.json.js", "examples/session/redis.js" ],
+      "rank" : 3,
+      "latencyMs" : [ 23.094542, 45.817, 44.342958 ],
+      "citations" : 5,
+      "citationsWithLines" : 0
+    } ]
+  },
+  "ttft" : {
+    "warmupMs" : 2021.385667,
+    "samples" : [ {
+      "ttftMs" : 9678.136792,
+      "retrievalMs" : 7607.824875,
+      "id" : "itsdangerous-01"
+    }, {
+      "ttftMs" : 2193.876166,
+      "retrievalMs" : 37.638458,
+      "id" : "itsdangerous-02"
+    }, {
+      "ttftMs" : 2329.824208,
+      "retrievalMs" : 84.117166,
+      "id" : "itsdangerous-03"
+    }, {
+      "ttftMs" : 2262.413167,
+      "retrievalMs" : 44.329042,
+      "id" : "itsdangerous-04"
+    }, {
+      "ttftMs" : 2432.464708,
+      "retrievalMs" : 55.923833,
+      "id" : "itsdangerous-05"
+    }, {
+      "ttftMs" : 2266.46875,
+      "retrievalMs" : 43.399666,
+      "id" : "itsdangerous-06"
+    }, {
+      "ttftMs" : 2457.531666,
+      "retrievalMs" : 41.911583,
+      "id" : "itsdangerous-07"
+    }, {
+      "ttftMs" : 2506.199041,
+      "retrievalMs" : 42.658708,
+      "id" : "itsdangerous-08"
+    }, {
+      "ttftMs" : 2289.507208,
+      "retrievalMs" : 44.820541,
+      "id" : "itsdangerous-09"
+    }, {
+      "ttftMs" : 2518.776291,
+      "retrievalMs" : 119.255583,
+      "id" : "itsdangerous-10"
+    }, {
+      "ttftMs" : 2463.778167,
+      "retrievalMs" : 120.6755,
+      "id" : "flask-01"
+    }, {
+      "ttftMs" : 2507.869208,
+      "retrievalMs" : 45.969875,
+      "id" : "flask-02"
+    }, {
+      "ttftMs" : 2430.94325,
+      "retrievalMs" : 44.354708,
+      "id" : "flask-03"
+    }, {
+      "ttftMs" : 2962.510333,
+      "retrievalMs" : 64.246875,
+      "id" : "flask-04"
+    }, {
+      "ttftMs" : 2847.1935,
+      "retrievalMs" : 54.741458,
+      "id" : "flask-05"
+    }, {
+      "ttftMs" : 2775.67525,
+      "retrievalMs" : 41.603792,
+      "id" : "flask-06"
+    }, {
+      "ttftMs" : 2746.756791,
+      "retrievalMs" : 46.628625,
+      "id" : "flask-07"
+    }, {
+      "ttftMs" : 2606.686083,
+      "retrievalMs" : 121.906625,
+      "id" : "flask-08"
+    }, {
+      "ttftMs" : 2607.948625,
+      "retrievalMs" : 43.802959,
+      "id" : "flask-09"
+    }, {
+      "ttftMs" : 2463.289417,
+      "retrievalMs" : 47.621125,
+      "id" : "flask-10"
+    } ]
+  }
+}
