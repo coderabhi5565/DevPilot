@@ -45,7 +45,7 @@ Rows in vector_store: 2985
 | Time to first token | 4672.6 | 5371.8 | 5496.9 | 20 |
 | Retrieval part of TTFT flow | 110.0 | 169.2 | 195.8 | 20 |
 
-Prompt size in the TTFT flow: median 6505 chars, max 7828 chars.
+Prompt size in the TTFT flow: median 6726 chars, mean 6798 chars, max 7828 chars.
 
 ## Citations
 

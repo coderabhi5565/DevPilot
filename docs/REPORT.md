@@ -11,7 +11,7 @@ For Abhinav Gupta. Private working document: resume material, interview prep and
 | Commit | What it did |
 |---|---|
 | `7bc97e1` chore | Env-driven `application.properties` + `.env.example` (`.env` is gitignored) |
-| `336b991` feat | Ollama support for chat and embeddings, selectable by env var |
+| `336b991` feat | Adds the Spring AI Ollama starter (provider selection by env var is in `7bc97e1`) |
 | `d8706da` refactor | Indexing reads files through a `RepoContentSource` (GitHub or local checkout) |
 | `fc28440` fix | Maven wrapper was not executable |
 | `93dee53` docs | `docs/PROJECT_OVERVIEW.md`: architecture, flows, schema, weaknesses |
@@ -48,7 +48,7 @@ Tests went from 1 to 53 (all pass, 0 skipped, including `contextLoads`). The Pha
 | Hit@5 conceptual / identifier | 0.900 / 0.950 | 0.900 / 0.900 | |
 | Citations with line ranges | 0.0% (0 of 183) | 100.0% | citation metadata `startLine`/`endLine` present |
 | Retrieval p50 / p95, first ask | 33.1 / 44.0 ms | 35.9 / 54.0 ms | wall time of `retrieve()` (embed + search), pass 1; no meaningful change (baseline repeat run: 37.5 / 53.4) |
-| Retrieval p50 / p95, repeated ask | 30.8 / 36.9 ms | 0.8 / 1.4 ms | passes 2-3 over the same 40 questions; final is served from Redis |
+| Retrieval p50 / p95, repeated ask | 30.8 / 36.9 ms | 0.7 / 1.3 ms, repeat run 0.8 / 1.5 | passes 2-3 over the same 40 questions; final is served from Redis |
 | TTFT p50 / p95 | 1.1 / 4.0 s, repeat run 4.7 / 5.4 s | 6.6 / 8.3 s, repeat run 7.2 / 9.3 s | retrieval + prompt + first streamed token, in-process, 20 questions; **worse and noisy** |
 | Index time, all 4 repos | 160.5 s, repeat run 98.2 s | 88.4 s, repeat run 89.3 s | sum of per-repo index time; baseline varied too much to claim a speedup |
 
@@ -77,10 +77,10 @@ This is a synthetic stress test (duplicated, noised chunks), not production traf
 Use only these numbers. Pick three.
 
 1. Diagnosed and fixed multi-tenant vector-search failure in a Spring Boot/pgvector RAG service: a post-HNSW jsonpath filter returned 1.2 of 8 results on average (recall@8 0.14) at 92K rows; a generated, btree-indexed `repo_id` column with pgvector iterative scans returned 8 of 8 (recall@8 1.00), verified by a reproducible scale experiment against exact search.
-2. Built hybrid code retrieval (Postgres `tsvector`/GIN full-text + vector search merged with reciprocal rank fusion) and a declaration-aware chunker that records line ranges; on a 40-question, 4-repo benchmark, Hit@1 rose 0.45 to 0.55 and MRR 0.639 to 0.695, and citations with line ranges went from 0% to 100%.
-3. Added a Redis cache for query embeddings and retrieval results with per-repo SCAN/UNLINK eviction on re-index and a circuit breaker so the service degrades to uncached when Redis is down; repeated-question retrieval p50 fell from 30.8 ms to 0.8 ms. Grew test coverage from 1 to 53 tests and built a one-command benchmark harness that measures any git commit from a clean worktree.
+2. Built hybrid code retrieval (Postgres `tsvector`/GIN full-text + vector search merged with reciprocal rank fusion) and a declaration-aware chunker that records line ranges; on a 40-question, 4-repo benchmark, the full set of changes raised Hit@1 from 0.45 to 0.55 and MRR from 0.639 to 0.695 (Hit@5 0.925 to 0.900), hybrid retrieval raised Hit@5 from 0.850 to 0.900 over chunking alone, and citations with line ranges went from 0% to 100%.
+3. Added a Redis cache for query embeddings and retrieval results with per-repo SCAN/UNLINK eviction on re-index and a circuit breaker so the service degrades to uncached when Redis is down; repeated-question retrieval p50 fell from 30.8 ms to 0.7 ms. Grew test coverage from 1 to 53 tests and built a one-command benchmark harness that measures any git commit from a clean worktree.
 
-Do not write "improved latency" or "reduced time to first token" (see section 5). Bullet 3's 0.8 ms applies only to a question asked again; its real-world hit rate was not measured.
+Bullet 3's cache speedup applies only to a repeated question. Do not write "improved latency" or "reduced time to first token" (see section 5). Its real-world hit rate was not measured.
 
 ## 4. Interview questions
 
@@ -103,7 +103,7 @@ Spring AI applies the repo filter as a jsonpath predicate on a `json` column aft
 `RetrievalCache` stores embeddings under `devpilot:emb:<model>:<sha256>` (7 days) and results under `devpilot:ret:<repoId>:<settings>:<sha256>` (1 hour). `IndexingService.indexFromSource` calls `evictRepo` (SCAN on `devpilot:ret:<repoId>:*`, then UNLINK) at the start and end of a re-index. Known gap: a chat request that read the half-built index can write its result after the final eviction and keep it up to an hour; a per-repo generation number in the key would close this without SCAN. I did not measure the real hit rate.
 
 **7. What if Redis is down?**
-Every call is a try/catch, so an error is a cache miss. After any failure a circuit breaker skips Redis for 30 s (`app.cache.failure-cooldown`), so a hung Redis costs one 250 ms timeout per window rather than several per request; only the closed-to-open transition logs a warning. A failed eviction logs at ERROR because it can leave stale results. The breaker is per process, and the hung-Redis case is tested only against a dead port, not a real hang.
+Every call is a try/catch, so an error is a cache miss. After any failure a circuit breaker skips Redis for 30 s (`app.cache.failure-cooldown`), so a hung Redis costs one 250 ms read timeout per window (up to the 500 ms connect timeout for an unreachable host) rather than several per request; only the closed-to-open transition logs a warning. A failed eviction logs at ERROR because it can leave stale results. The breaker is per process, and the hung-Redis case is tested only against a dead port, not a real hang.
 
 **8. How would you scale indexing to 10,000 repos?**
 Today: `@Async` on a 2-4 thread pool with a 50-slot queue (`AppConfig`), one Postgres node, one GitHub call per file with a fixed 50 ms sleep, and no durable queue or retry. I would add an `index_jobs` table claimed with `SELECT ... FOR UPDATE SKIP LOCKED` by separate workers, per-token GitHub rate limiting, batched embedding calls, and partition `vector_store` by `repo_id`. None of this is implemented. One related bug I found by reading and did not fix: if the executor rejects a task, the repo stays `INDEXING` forever.
@@ -116,13 +116,13 @@ Today: `@Async` on a 2-4 thread pool with a 50-slot queue (`AppConfig`), one Pos
 
 ## 5. What failed and what you should not claim
 
-- **Time to first token got worse, and the measurement is unreliable.** Baseline TTFT p50 was 1.1 s in one run and 4.7 s in an identical repeat; final was 6.6 s and 7.2 s. Prompts are about 56% larger (median 10,839 vs 6,947 characters) because chunks are bigger, and a benchmark from another session ran against the same Ollama server during these runs. Claim nothing about TTFT, except that larger chunks make prompts larger.
+- **Time to first token got worse, and the measurement is unreliable.** Baseline TTFT p50 was 1.1 s in one run and 4.7 s in an identical repeat; final was 6.6 s and 7.2 s. Prompts are larger because chunks are bigger (mean 10,591 vs 6,798 characters, +56%; median 10,826 vs 6,726, +61%; prompt size was only recorded in the baseline repeat run and both final runs), and a benchmark from another session ran against the same Ollama server during these runs. Claim nothing about TTFT, except that larger chunks make prompts larger.
 - **Hit@5 went down** (0.925 to 0.900, one question), and Hit@1 and MRR went up. Say "improved top-1 accuracy and MRR", not "improved retrieval" in general. Per repo, express is weakest (Hit@5 0.700).
 - **The question set is small and not independent.** 40 questions, drafted by an assistant from the repos' code, then checked by reading; they favor the code's own vocabulary. Differences of one or two questions are noise.
 - **Ran with local models only.** OpenAI embeddings and chat were never run (no API key), so nothing here says how OpenAI behaves.
 - **The GitHub API path was never exercised end to end.** There was no OAuth app, so login, repo sync, GitHub-based indexing and the real SSE endpoint were not run. Indexing for the benchmark used local clones through the same filter, chunker, embedding and storage code. The backend was started and its auth gate checked (`/api/auth/me` returns 401; `/oauth2/authorization/github` redirects to GitHub), and the Next.js client was not started or changed.
 - **The scale experiment is synthetic** (duplicated, noised chunks). The fix is real and the failure mode is real, but "1.2 of 8" is not a production measurement. Don't say "at scale" or "in production".
-- **Cache numbers describe a repeated question.** 0.8 ms is Redis returning a stored result. Production hit rate is unknown.
+- **Cache numbers describe a repeated question.** 0.7 ms is Redis returning a stored result. Production hit rate is unknown.
 - **No distributed-systems claim.** It is one Postgres, one Redis, one app process. The circuit breaker and cache eviction are the nearest things; don't describe the system as distributed or horizontally scaled.
 - **Index time:** no speedup claim; the baseline took 160.5 s once and 98.2 s once.
 - **Known unfixed issues** (see `docs/PROJECT_OVERVIEW.md` §8): stuck `INDEXING` after executor rejection, CSRF disabled with cookie sessions, raw exception messages returned to clients, no conversation history sent to the model, stale-cache window during re-index.

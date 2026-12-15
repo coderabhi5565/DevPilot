@@ -5,6 +5,7 @@ Usage: python3 report.py <results.json>
 
 The metric helpers in this module are shared with compare.py.
 """
+import statistics
 import json
 import math
 import sys
@@ -180,7 +181,7 @@ def render(data):
     out.append("")
     prompt_chars = [x["promptChars"] for x in (data.get("ttft") or {}).get("samples", []) if "promptChars" in x]
     if prompt_chars:
-        out.append(f"Prompt size in the TTFT flow: median {sorted(prompt_chars)[(len(prompt_chars) - 1) // 2]} chars, "
+        out.append(f"Prompt size in the TTFT flow: median {statistics.median(prompt_chars):.0f} chars, mean {statistics.mean(prompt_chars):.0f} chars, "
                    f"max {max(prompt_chars)} chars.")
         out.append("")
     if ttft_vals is None:

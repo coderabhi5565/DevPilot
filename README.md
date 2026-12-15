@@ -70,6 +70,8 @@ Run the tests (the benchmark is excluded from the normal run; the Redis tests us
 cd backend && ./mvnw test
 ```
 
+Providers default to `openai` when the `AI_*_PROVIDER` variables are unset; `.env.example` sets them to `ollama`.
+
 Run the benchmark. It indexes 4 pinned open-source repos from local clones, scores 40 questions and times retrieval and time-to-first-token. It builds the backend from a clean git worktree of the commit you name:
 
 ```bash
@@ -84,13 +86,13 @@ python3 benchmarks/compare.py benchmarks/results/baseline.json benchmarks/result
 | Metric | Baseline | Final | Note |
 |---|---|---|---|
 | Chunks indexed | 2985 | 1874 | declaration-aware chunks are larger |
-| Hit@1 | 0.450 | 0.550 | same result on both repeat runs |
+| Hit@1 | 0.450 | 0.550 | same result on both repeat runs (across all the changes, not hybrid alone) |
 | Hit@5 | 0.925 | 0.900 | one question fewer; this got slightly worse |
 | MRR | 0.639 | 0.695 | repeat run: 0.692 |
 | Citations with line ranges | 0% | 100% | 0 of 183 vs all |
-| Retrieval p50, repeated question | 30.8 ms | 0.8 ms | Redis hit; first-ask retrieval is unchanged (33.1 vs 35.9 ms) |
+| Retrieval p50, repeated question | 30.8 ms | 0.7 ms | Redis hit (repeat run 0.8 ms); first-ask retrieval is unchanged (33.1 vs 35.9 ms) |
 | Time to first token p50 | 1.1 s / 4.7 s | 6.6 s / 7.2 s | worse, and noisy; see below |
 
 Multi-tenant filtered search (synthetic, 92,535 rows): the original filtered query returned 1.2 of 8 rows on average (recall@8 0.141); the repo-scoped query returned 8 of 8 (recall@8 1.000). See `benchmarks/results/scale_filter.md`.
 
-Caveats, in short: TTFT got worse because prompts are about 56% larger (median 10,839 vs 6,947 chars) and a concurrent benchmark from another process was using the same Ollama server, so TTFT varied 1.1 s to 4.7 s between two identical baseline runs. Hit@5 dropped slightly. The question set is small (40). The GitHub API indexing path and OAuth login were not exercised end to end. Full list in [docs/REPORT.md](docs/REPORT.md#5-what-failed-and-what-you-should-not-claim).
+Caveats, in short: TTFT got worse because prompts are about 56% larger on average (mean 10,591 vs 6,798 chars; median +61%; measured on the baseline repeat run and the final run) and a concurrent benchmark from another process was using the same Ollama server, so TTFT varied 1.1 s to 4.7 s between two identical baseline runs. Hit@5 dropped slightly. The question set is small (40). The GitHub API indexing path and OAuth login were not exercised end to end. Full list in [docs/REPORT.md](docs/REPORT.md#5-what-failed-and-what-you-should-not-claim).
