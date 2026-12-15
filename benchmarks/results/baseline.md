@@ -1,26 +1,27 @@
 # Benchmark results: baseline
 
 - Git SHA: fc28440
-- Timestamp: 2026-12-15T05:34:00.852813Z
+- Timestamp: 2026-12-15T06:07:14.092484Z
 - embeddingProvider: ollama
 - embeddingModel: nomic-embed-text
 - chatProvider: ollama
-- chatModel: qwen3:4b
+- chatModel: qwen2.5-coder:7b
 - topK: 8
 - os: Mac OS X aarch64
 - cpus: 10
 - retrievalPasses: 3
+- loadAverageAtStart: 2.91748046875
 - Questions: 40
 
 ## Index size
 
 | Repo | Commit | Files indexed | Chunks | Index time (s) |
 |---|---|---|---|---|
-| pallets/itsdangerous | 096c8d4 | 34 | 113 | 3.5 |
-| gin-gonic/gin | 75ccf94 | 109 | 1105 | 35.6 |
-| expressjs/express | 1faf228 | 193 | 946 | 60.0 |
-| pallets/flask | ab81496 | 145 | 821 | 61.4 |
-| **Total** |  | 481 | 2985 | 160.5 |
+| pallets/itsdangerous | 096c8d4 | 34 | 113 | 2.5 |
+| gin-gonic/gin | 75ccf94 | 109 | 1105 | 24.2 |
+| expressjs/express | 1faf228 | 193 | 946 | 19.7 |
+| pallets/flask | ab81496 | 145 | 821 | 16.4 |
+| **Total** |  | 481 | 2985 | 62.7 |
 
 Rows in vector_store: 2985
 
@@ -40,10 +41,20 @@ Rows in vector_store: 2985
 
 | Metric | p50 (ms) | p95 (ms) | max (ms) | samples |
 |---|---|---|---|---|
-| Retrieval, first ask (pass 1) | 33.1 | 44.0 | 51.2 | 40 |
-| Retrieval, repeated ask (passes 2+) | 30.8 | 36.9 | 50.3 | 80 |
-| Time to first token | 1094.0 | 4020.7 | 4117.2 | 20 |
-| Retrieval part of TTFT flow | 48.4 | 117.2 | 125.0 | 20 |
+| Retrieval, first ask (pass 1) | 27.6 | 43.0 | 44.4 | 40 |
+| Retrieval, repeated ask (passes 2+) | 39.4 | 42.8 | 45.0 | 80 |
+| Time to first token | 4564.9 | 7988.9 | 8050.9 | 20 |
+| Retrieval part of TTFT flow | 66.8 | 93.4 | 577.1 | 20 |
+
+| Pass | p50 (ms) | p95 (ms) | load avg (1m) after pass | cache hit rate |
+|---|---|---|---|---|
+| 1 | 27.6 | 43.0 | 2.55 | n/a |
+| 2 | 39.8 | 42.6 | 2.55 | n/a |
+| 3 | 39.0 | 43.1 | 2.55 | n/a |
+
+System load average (1 min) at start: 2.92.
+
+Prompt size in the TTFT flow: median 6505 chars, max 7828 chars.
 
 ## Citations
 
