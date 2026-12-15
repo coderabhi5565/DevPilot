@@ -1,7 +1,7 @@
 # Baseline benchmark (original retrieval pipeline)
 
 Measured on the original chunking and retrieval code, before any Phase 3 change
-(git `fc28440`). Reproduce with `./benchmarks/run.sh baseline`; raw per-question data
+(git `fc28440`). Reproduce with `./benchmarks/run.sh baseline fc28440` (built from a clean git worktree of that commit); raw per-question data
 is in `results/baseline.json`, and the full log is in `results/baseline.log`.
 
 How each number is measured (see `backend/src/test/java/devPilot/backend/bench/RagBenchmarkTest.java`):
@@ -14,16 +14,17 @@ How each number is measured (see `backend/src/test/java/devPilot/backend/bench/R
   The retrieved chunks' file paths are de-duplicated in rank order. Rank = position of the first
   ground-truth file. Hit@k = share of questions with rank <= k. MRR = mean of 1/rank (0 if missing).
 - **Retrieval latency**: wall time of `retrieve()` (query embedding + DB search), 3 passes over the
-  40 questions after one warm-up call. "Cold" = pass 1, "repeat" = passes 2-3. Nearest-rank percentiles.
-- **TTFT**: for the first 20 questions, time from the start of retrieval to the first non-blank streamed
-  token from the chat model, using the same retriever, prompt builder and `ChatModel` as `ChatService`.
+  40 questions after one warm-up call. "First ask" = pass 1, "repeated ask" = passes 2-3 (the baseline has no
+  cache, so these differ only by noise). Nearest-rank percentiles; max shown because p95 of 20 samples is the 19th value.
+- **TTFT**: for 20 questions (every second one, so all 4 repos are covered), time from the start of
+  retrieval to the first non-blank streamed token from the chat model, after one full-size warm-up prompt, using the same retriever, prompt builder and `ChatModel` as `ChatService`.
   It excludes HTTP/SSE transport (no OAuth app was available to drive the real endpoint).
 - **Models**: local Ollama `nomic-embed-text` (embeddings, 768-d) and `qwen3:4b` (chat, thinking off),
   on one Apple Silicon laptop (10 CPUs). Absolute latencies are machine-specific; compare runs only
   on the same machine.
 
 - Git SHA: fc28440
-- Timestamp: 2026-12-15T05:19:34.877610Z
+- Timestamp: 2026-12-15T05:34:00.852813Z
 - embeddingProvider: ollama
 - embeddingModel: nomic-embed-text
 - chatProvider: ollama
@@ -38,11 +39,11 @@ How each number is measured (see `backend/src/test/java/devPilot/backend/bench/R
 
 | Repo | Commit | Files indexed | Chunks | Index time (s) |
 |---|---|---|---|---|
-| pallets/itsdangerous | 096c8d4 | 34 | 113 | 3.4 |
-| gin-gonic/gin | 75ccf94 | 109 | 1105 | 23.0 |
-| expressjs/express | 1faf228 | 193 | 946 | 20.2 |
-| pallets/flask | ab81496 | 145 | 821 | 18.0 |
-| **Total** |  | 481 | 2985 | 64.7 |
+| pallets/itsdangerous | 096c8d4 | 34 | 113 | 3.5 |
+| gin-gonic/gin | 75ccf94 | 109 | 1105 | 35.6 |
+| expressjs/express | 1faf228 | 193 | 946 | 60.0 |
+| pallets/flask | ab81496 | 145 | 821 | 61.4 |
+| **Total** |  | 481 | 2985 | 160.5 |
 
 Rows in vector_store: 2985
 
@@ -60,12 +61,12 @@ Rows in vector_store: 2985
 
 ## Latency
 
-| Metric | p50 (ms) | p95 (ms) | samples |
-|---|---|---|---|
-| Retrieval (cold) | 22.3 | 25.6 | 40 |
-| Retrieval (repeat) | 37.1 | 45.8 | 80 |
-| Time to first token | 2463.8 | 2962.5 | 20 |
-| Retrieval part of TTFT flow | 46.0 | 121.9 | 20 |
+| Metric | p50 (ms) | p95 (ms) | max (ms) | samples |
+|---|---|---|---|---|
+| Retrieval, first ask (pass 1) | 33.1 | 44.0 | 51.2 | 40 |
+| Retrieval, repeated ask (passes 2+) | 30.8 | 36.9 | 50.3 | 80 |
+| Time to first token | 1094.0 | 4020.7 | 4117.2 | 20 |
+| Retrieval part of TTFT flow | 48.4 | 117.2 | 125.0 | 20 |
 
 ## Citations
 
