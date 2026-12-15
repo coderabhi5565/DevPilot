@@ -54,6 +54,24 @@ public class ChunkSearchRepository {
         });
     }
 
+    /**
+     * Full-text search within one repo, best first by ts_rank_cd.
+     *
+     * @param tsQuery an OR-ed to_tsquery('simple', ...) string from {@link KeywordQuery}
+     */
+    public List<Document> keywordSearch(String repoId, String tsQuery, int limit) {
+        if (tsQuery == null || tsQuery.isBlank()) {
+            return List.of();
+        }
+        return jdbc.query("""
+                SELECT id::text, content, metadata::text
+                FROM vector_store, to_tsquery('simple', ?) AS q
+                WHERE repo_id = ? AND content_tsv @@ q
+                ORDER BY ts_rank_cd(content_tsv, q) DESC, id
+                LIMIT ?
+                """, documentMapper(), tsQuery, repoId, limit);
+    }
+
     static String toVectorLiteral(float[] v) {
         StringBuilder sb = new StringBuilder(v.length * 10).append('[');
         for (int i = 0; i < v.length; i++) {
