@@ -18,7 +18,9 @@ RESULTS="$ROOT/benchmarks/results"
 mkdir -p "$RESULTS"
 
 "$ROOT/benchmarks/fetch_repos.sh"
-docker compose -f "$ROOT/docker-compose.yml" up -d --wait
+if [ -z "${BENCH_SKIP_COMPOSE:-}" ]; then   # set when DB_URL/Redis point at other containers
+  docker compose -f "$ROOT/docker-compose.yml" up -d --wait
+fi
 REDIS_CONTAINER="${REDIS_CONTAINER:-devpilot-redis}"
 if docker ps --format '{{.Names}}' | grep -qx "$REDIS_CONTAINER"; then
   docker exec "$REDIS_CONTAINER" redis-cli FLUSHALL > /dev/null   # measure from a cold cache
