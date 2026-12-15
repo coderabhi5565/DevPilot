@@ -66,8 +66,8 @@ public class ChunkSearchRepository {
         return jdbc.query("""
                 SELECT id::text, content, metadata::text
                 FROM vector_store, to_tsquery('simple', ?) AS q
-                WHERE repo_id = ? AND content_tsv @@ q
-                ORDER BY ts_rank_cd(content_tsv, q) DESC, id
+                WHERE repo_id = ? AND search_tsv @@ q
+                ORDER BY ts_rank_cd(search_tsv, q) DESC, id
                 LIMIT ?
                 """, documentMapper(), tsQuery, repoId, limit);
     }
