@@ -178,6 +178,11 @@ def render(data):
         rows.append(row("Retrieval part of TTFT flow", ret_vals))
     out += table(["Metric", "p50 (ms)", "p95 (ms)", "max (ms)", "samples"], rows)
     out.append("")
+    prompt_chars = [x["promptChars"] for x in (data.get("ttft") or {}).get("samples", []) if "promptChars" in x]
+    if prompt_chars:
+        out.append(f"Prompt size in the TTFT flow: median {sorted(prompt_chars)[(len(prompt_chars) - 1) // 2]} chars, "
+                   f"max {max(prompt_chars)} chars.")
+        out.append("")
     if ttft_vals is None:
         out.append("TTFT not measured: chat model unavailable.")
         out.append("")
