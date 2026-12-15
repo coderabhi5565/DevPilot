@@ -7,6 +7,7 @@ import java.security.NoSuchAlgorithmException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashMap;
 import java.util.HexFormat;
 import java.util.List;
 import java.util.Map;
@@ -27,11 +28,13 @@ import tools.jackson.databind.json.JsonMapper;
  * Redis cache for the two expensive steps of a retrieval:
  * <ul>
  *   <li>query embeddings: {@code devpilot:emb:<model>:<sha256(question)>}, long TTL, repo-independent;</li>
- *   <li>retrieval results: {@code devpilot:ret:<repoId>:<sha256(question)>}, short TTL, evicted with
- *       SCAN + UNLINK whenever that repo is re-indexed so answers never come from a stale index.</li>
+ *   <li>retrieval results: {@code devpilot:ret:<repoId>:<namespace>:<sha256(question)>}, short TTL, evicted
+ *       with SCAN + UNLINK whenever that repo is re-indexed so answers never come from a stale index.
+ *       The namespace encodes the retrieval settings, so changing them never serves old results.</li>
  * </ul>
  * Fails open: any Redis error is logged and treated as a cache miss, so chat keeps working
- * (just slower) when Redis is down.
+ * (just slower) when Redis is down. A circuit breaker skips Redis for {@code app.cache.failure-cooldown}
+ * after a failure, so a hung Redis costs one timeout per cooldown window instead of one per call.
  */
 @Component
 @Slf4j
@@ -45,21 +48,26 @@ public class RetrievalCache {
     private final boolean enabled;
     private final Duration embeddingTtl;
     private final Duration resultTtl;
+    private final Duration failureCooldown;
 
     private final AtomicLong hits = new AtomicLong();
     private final AtomicLong misses = new AtomicLong();
+    /** Epoch millis until which Redis is bypassed; 0 or a past value means the breaker is closed. */
+    private final AtomicLong skipUntilMillis = new AtomicLong();
 
     public RetrievalCache(
             StringRedisTemplate redis,
             JsonMapper jsonMapper,
             @Value("${app.cache.enabled:true}") boolean enabled,
             @Value("${app.cache.embedding-ttl:7d}") Duration embeddingTtl,
-            @Value("${app.cache.result-ttl:1h}") Duration resultTtl) {
+            @Value("${app.cache.result-ttl:1h}") Duration resultTtl,
+            @Value("${app.cache.failure-cooldown:30s}") Duration failureCooldown) {
         this.redis = redis;
         this.jsonMapper = jsonMapper;
         this.enabled = enabled;
         this.embeddingTtl = embeddingTtl;
         this.resultTtl = resultTtl;
+        this.failureCooldown = failureCooldown;
     }
 
     public float[] getEmbedding(String model, String question) {
@@ -71,8 +79,8 @@ public class RetrievalCache {
         put(embeddingKey(model, question), encode(embedding), embeddingTtl);
     }
 
-    public List<Document> getResults(String repoId, String question) {
-        String value = get(resultKey(repoId, question));
+    public List<Document> getResults(String repoId, String namespace, String question) {
+        String value = get(resultKey(repoId, namespace, question));
         if (value == null) {
             return null;
         }
@@ -94,16 +102,33 @@ public class RetrievalCache {
         }
     }
 
-    public void putResults(String repoId, String question, List<Document> docs) {
-        List<Map<String, Object>> payload = docs.stream()
-                .map(d -> Map.<String, Object>of("id", d.getId(), "text", d.getText(), "metadata", d.getMetadata()))
-                .toList();
-        put(resultKey(repoId, question), jsonMapper.writeValueAsString(payload), resultTtl);
+    public void putResults(String repoId, String namespace, String question, List<Document> docs) {
+        if (!enabled || breakerOpen()) {
+            return;
+        }
+        try {
+            List<Map<String, Object>> payload = docs.stream()
+                    .map(d -> {
+                        Map<String, Object> m = new HashMap<>();
+                        m.put("id", d.getId());
+                        m.put("text", d.getText());
+                        m.put("metadata", d.getMetadata());
+                        return m;
+                    })
+                    .toList();
+            put(resultKey(repoId, namespace, question), jsonMapper.writeValueAsString(payload), resultTtl);
+        } catch (RuntimeException e) {
+            log.debug("Skipping cache write for retrieval results, could not serialize: {}", e.getMessage());
+        }
     }
 
     /** Deletes every cached retrieval result of one repository. Returns the number of keys removed. */
     public long evictRepo(String repoId) {
         if (!enabled) {
+            return 0;
+        }
+        if (breakerOpen()) {
+            logEvictFailure(repoId);
             return 0;
         }
         try {
@@ -118,22 +143,27 @@ public class RetrievalCache {
             Long removed = redis.unlink(keys);
             return removed == null ? 0 : removed;
         } catch (RuntimeException e) {
-            log.warn("Redis evict failed for repo {}: {}", repoId, e.getMessage());
+            tripBreaker("evict", e);
+            logEvictFailure(repoId);
             return 0;
         }
     }
 
     /** Removes all DevPilot keys (benchmarks use this to measure a cold cache). */
     public void clearAll() {
-        if (!enabled) {
+        if (!enabled || breakerOpen()) {
             return;
         }
-        List<String> keys = new ArrayList<>();
-        try (Cursor<String> cursor = redis.scan(ScanOptions.scanOptions().match(PREFIX + "*").count(1000).build())) {
-            cursor.forEachRemaining(keys::add);
-        }
-        if (!keys.isEmpty()) {
-            redis.unlink(keys);
+        try {
+            List<String> keys = new ArrayList<>();
+            try (Cursor<String> cursor = redis.scan(ScanOptions.scanOptions().match(PREFIX + "*").count(1000).build())) {
+                cursor.forEachRemaining(keys::add);
+            }
+            if (!keys.isEmpty()) {
+                redis.unlink(keys);
+            }
+        } catch (RuntimeException e) {
+            tripBreaker("clearAll", e);
         }
     }
 
@@ -149,34 +179,62 @@ public class RetrievalCache {
         if (!enabled) {
             return null;
         }
+        if (breakerOpen()) {
+            misses.incrementAndGet();
+            return null;
+        }
         try {
             String value = redis.opsForValue().get(key);
             (value == null ? misses : hits).incrementAndGet();
             return value;
         } catch (RuntimeException e) {
             misses.incrementAndGet();
-            log.debug("Redis get failed ({}), treating as miss", e.getMessage());
+            tripBreaker("get", e);
             return null;
         }
     }
 
     private void put(String key, String value, Duration ttl) {
-        if (!enabled) {
+        if (!enabled || breakerOpen()) {
             return;
         }
         try {
             redis.opsForValue().set(key, value, ttl);
         } catch (RuntimeException e) {
-            log.debug("Redis set failed ({}), skipping cache write", e.getMessage());
+            tripBreaker("put", e);
         }
+    }
+
+    private boolean breakerOpen() {
+        return System.currentTimeMillis() < skipUntilMillis.get();
+    }
+
+    /**
+     * Opens the breaker for the cooldown window. Only a closed-to-open transition logs a warning,
+     * so a long outage produces one line per cooldown window rather than one per call.
+     */
+    private void tripBreaker(String operation, RuntimeException e) {
+        long now = System.currentTimeMillis();
+        long previous = skipUntilMillis.getAndSet(now + failureCooldown.toMillis());
+        if (previous <= now) {
+            log.warn("Redis {} failed ({}); bypassing the retrieval cache for {}",
+                    operation, e.getMessage(), failureCooldown);
+        } else {
+            log.debug("Redis {} failed while cache bypass is active: {}", operation, e.getMessage());
+        }
+    }
+
+    private void logEvictFailure(String repoId) {
+        log.error("could not evict cached results for repo {}; they may be stale for up to {}",
+                repoId, resultTtl);
     }
 
     static String embeddingKey(String model, String question) {
         return PREFIX + "emb:" + model + ":" + sha256(normalize(question));
     }
 
-    static String resultKey(String repoId, String question) {
-        return PREFIX + "ret:" + repoId + ":" + sha256(normalize(question));
+    static String resultKey(String repoId, String namespace, String question) {
+        return PREFIX + "ret:" + repoId + ":" + namespace + ":" + sha256(normalize(question));
     }
 
     static String normalize(String question) {
