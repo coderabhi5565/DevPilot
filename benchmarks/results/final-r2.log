@@ -1,0 +1,70 @@
+11:30:37.291 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [devPilot.backend.bench.RagBenchmarkTest]: RagBenchmarkTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:30:37.346 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration devPilot.backend.BackendApplication for test class devPilot.backend.bench.RagBenchmarkTest
+11:30:37.385 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [devPilot.backend.bench.RagBenchmarkTest]: RagBenchmarkTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+11:30:37.386 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration devPilot.backend.BackendApplication for test class devPilot.backend.bench.RagBenchmarkTest
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.1.0)
+
+2026-12-15T11:30:37.568+05:30  INFO 42054 --- [devpilot] [           main] d.backend.bench.RagBenchmarkTest         : Starting RagBenchmarkTest using Java 21.0.13.1 with PID 42054 (started by abhinavgupta in /Users/abhinavgupta/Downloads/devPilot-master/benchmarks/.worktrees/final-r2/backend)
+2026-12-15T11:30:37.568+05:30  INFO 42054 --- [devpilot] [           main] d.backend.bench.RagBenchmarkTest         : No active profile set, falling back to 1 default profile: "default"
+2026-12-15T11:30:38.083+05:30  INFO 42054 --- [devpilot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-15T11:30:38.084+05:30  INFO 42054 --- [devpilot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-15T11:30:38.163+05:30  INFO 42054 --- [devpilot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 74 ms. Found 4 JPA repository interfaces.
+2026-12-15T11:30:38.204+05:30  INFO 42054 --- [devpilot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Multiple Spring Data modules found, entering strict repository configuration mode
+2026-12-15T11:30:38.205+05:30  INFO 42054 --- [devpilot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data Redis repositories in DEFAULT mode.
+2026-12-15T11:30:38.215+05:30  INFO 42054 --- [devpilot] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface devPilot.backend.repository.ChatMessageRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-15T11:30:38.215+05:30  INFO 42054 --- [devpilot] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface devPilot.backend.repository.ChatSessionRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-15T11:30:38.215+05:30  INFO 42054 --- [devpilot] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface devPilot.backend.repository.RepositoryRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-15T11:30:38.215+05:30  INFO 42054 --- [devpilot] [           main] .RepositoryConfigurationExtensionSupport : Spring Data Redis - Could not safely identify store assignment for repository candidate interface devPilot.backend.repository.UserRepository; If you want this repository to be a Redis repository, consider annotating your entities with one of these annotations: org.springframework.data.redis.core.RedisHash (preferred), or consider extending one of the following types with your repository: org.springframework.data.keyvalue.repository.KeyValueRepository
+2026-12-15T11:30:38.216+05:30  INFO 42054 --- [devpilot] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 6 ms. Found 0 Redis repository interfaces.
+2026-12-15T11:30:38.540+05:30  INFO 42054 --- [devpilot] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-12-15T11:30:38.566+05:30  INFO 42054 --- [devpilot] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.1.Final
+2026-12-15T11:30:38.774+05:30  INFO 42054 --- [devpilot] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-15T11:30:38.797+05:30  INFO 42054 --- [devpilot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-12-15T11:30:38.903+05:30  INFO 42054 --- [devpilot] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3599b18
+2026-12-15T11:30:38.904+05:30  INFO 42054 --- [devpilot] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-12-15T11:30:38.949+05:30  INFO 42054 --- [devpilot] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5434/devpilot]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 16.16
+	Default catalog/schema: devpilot/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-12-15T11:30:39.527+05:30  INFO 42054 --- [devpilot] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-15T11:30:39.616+05:30  INFO 42054 --- [devpilot] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-15T11:30:39.656+05:30  INFO 42054 --- [devpilot] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-12-15T11:30:40.131+05:30 ERROR 42054 --- [devpilot] [           main] i.n.r.d.DnsServerAddressStreamProviders  : Unable to load io.netty.resolver.dns.macos.MacOSDnsServerAddressStreamProvider, fallback to system defaults. This may result in incorrect DNS resolutions on MacOS. Check whether you have a dependency on 'io.netty:netty-resolver-dns-native-macos'. Use DEBUG level to see the full stack: java.lang.UnsatisfiedLinkError: failed to load the required native library
+2026-12-15T11:30:40.549+05:30  INFO 42054 --- [devpilot] [           main] o.s.a.v.pgvector.PgVectorStore           : Using the vector table name: vector_store. Is empty: false
+2026-12-15T11:30:40.552+05:30  INFO 42054 --- [devpilot] [           main] o.s.a.v.pgvector.PgVectorStore           : Initializing PGVectorStore schema for table: vector_store in schema: public
+2026-12-15T11:30:40.552+05:30  INFO 42054 --- [devpilot] [           main] o.s.a.v.pgvector.PgVectorStore           : vectorTableValidationsEnabled false
+2026-12-15T11:30:40.583+05:30  INFO 42054 --- [devpilot] [           main] d.b.s.ai.VectorStoreSchemaInitializer    : vector_store retrieval columns and indexes ensured
+2026-12-15T11:30:41.042+05:30  INFO 42054 --- [devpilot] [           main] o.s.v.b.OptionalValidatorFactoryBean     : Failed to set up a Bean Validation provider: jakarta.validation.NoProviderFoundException: Unable to create a Configuration, because no Jakarta Validation provider could be found. Add a provider like Hibernate Validator (RI) to your classpath.
+2026-12-15T11:30:41.317+05:30  INFO 42054 --- [devpilot] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint beneath base path '/actuator'
+2026-12-15T11:30:41.381+05:30  INFO 42054 --- [devpilot] [           main] d.backend.bench.RagBenchmarkTest         : Started RagBenchmarkTest in 3.958 seconds (process running for 4.626)
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/Users/abhinavgupta/.m2/repository/net/bytebuddy/byte-buddy-agent/1.18.10/byte-buddy-agent-1.18.10.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+2026-12-15T11:30:45.753+05:30  INFO 42054 --- [devpilot] [           main] d.b.services.indexing.IndexingService    : Indexed 34 files (79 chunks) for pallets/itsdangerous
+[bench] indexed pallets/itsdangerous files=34 chunks=79
+2026-12-15T11:31:18.786+05:30  INFO 42054 --- [devpilot] [           main] d.b.services.indexing.IndexingService    : Indexed 109 files (620 chunks) for gin-gonic/gin
+[bench] indexed gin-gonic/gin files=109 chunks=620
+2026-12-15T11:31:45.400+05:30  INFO 42054 --- [devpilot] [           main] d.b.services.indexing.IndexingService    : Indexed 193 files (584 chunks) for expressjs/express
+[bench] indexed expressjs/express files=193 chunks=584
+2026-12-15T11:32:11.567+05:30  INFO 42054 --- [devpilot] [           main] d.b.services.indexing.IndexingService    : Indexed 145 files (591 chunks) for pallets/flask
+[bench] indexed pallets/flask files=145 chunks=591
+[bench] wrote /Users/abhinavgupta/Downloads/devPilot-master/benchmarks/results/final-r2.json
