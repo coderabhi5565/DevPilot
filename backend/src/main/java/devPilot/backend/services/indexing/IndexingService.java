@@ -8,8 +8,8 @@ import java.util.UUID;
 import org.springframework.stereotype.Service;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.VectorStore;
-import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Async;
 
 import devPilot.backend.entity.IndexStatus;
@@ -18,7 +18,6 @@ import devPilot.backend.exceptions.BadRequestException;
 import devPilot.backend.exceptions.NotFoundException;
 import devPilot.backend.repository.RepositoryRepository;
 import devPilot.backend.services.UserService;
-import devPilot.backend.services.ai.RagSettings;
 import devPilot.backend.services.ai.RetrievalCache;
 import devPilot.backend.services.github.GitHubRateLimiter;
 import devPilot.backend.services.github.GithubApiClient;
@@ -41,6 +40,7 @@ public class IndexingService {
     private final CodeChunker codeChunker;
     private final GitHubRateLimiter rateLimiter;
     private final VectorStore vectorStore;
+    private final JdbcTemplate jdbc;
     private final RetrievalCache retrievalCache;
 
     @Value("${app.indexing.max-file-bytes:102400}")
@@ -146,14 +146,13 @@ public class IndexingService {
                 .toList();
     }
 
-     private void deleteExistingVectors(String repoId) {
-        try {
-            var filter = new FilterExpressionBuilder().eq(RagSettings.METADATA_REPO_ID, repoId).build();
-            vectorStore.delete(filter);
-        } catch (Exception ex) {
-            log.warn("Could not delete existing vectors for repo {}: {}", repoId, ex.getMessage());
-        }
-    };
+    /**
+     * Deletes this repo's chunks through the btree-indexed repo_id column. Failures propagate so
+     * indexing is marked FAILED instead of adding new chunks on top of stale ones.
+     */
+    private void deleteExistingVectors(String repoId) {
+        jdbc.update("DELETE FROM vector_store WHERE repo_id = ?", repoId);
+    }
 
       @Transactional
     protected void updateProgress(
