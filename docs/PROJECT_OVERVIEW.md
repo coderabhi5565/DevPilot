@@ -313,7 +313,7 @@ Each item was checked against the code. Items marked "library" depend on Spring 
 
 **GitHub client**
 
-- **Shared builder mutated on every call.** `GithubApiClient.java:client` (lines 86-94) calls `baseUrl(...)` and `defaultHeader(...)` on the singleton `RestClient.Builder` bean from `AppConfig.java:restClientBuilder` (lines 14-17). The builder is never cloned, so default headers, including `Authorization`, accumulate across calls and across users. The fix is `restClientBuilder.clone()`. The on-wire effect was not reproduced by running it.
+- **Shared builder mutated on every call.** `GithubApiClient.java:client` (lines 86-94) calls `baseUrl(...)` and `defaultHeader(...)` directly on the singleton `RestClient.Builder` bean from `AppConfig.java:restClientBuilder` (lines 14-17). In Spring Framework 7 `defaultHeader` replaces the value rather than appending (checked in spring-web 7.0.11), so headers do not pile up. However, the shared builder keeps the last user's GitHub token, so any other client built from that bean would send it. Two concurrent requests can also interleave between `defaultHeader` and `build()`, so one user's request can go out with another user's token. Fixed in this fork with `restClientBuilder.clone()`, covered by `GithubApiClientTest`.
 
 **Chat**
 
@@ -342,7 +342,7 @@ Each item was checked against the code. Items marked "library" depend on Spring 
 
 ## 9. Notes on verification
 
-- File and method references were read from the original source (commit `chore: import original DevPilot source`). Line numbers refer to that commit.
+- File and method references were read from the original source (commit `d55b3b5`). Line numbers refer to that commit.
 - Vector-table defaults (HNSW, cosine, `metadata json`) were confirmed by inspecting the `spring-ai-pgvector-store` 2.0.0 jar and by `\d vector_store` on a running instance.
 - The app was started locally (Ollama provider): `/api/auth/me` returns 401 unauthenticated, and `/oauth2/authorization/github` redirects to GitHub. A full OAuth login was not run (no GitHub OAuth app credentials).
-- `Authorization` header accumulation and the stuck-`INDEXING` case were derived by reading the code, not reproduced.
+- The shared-builder token leak is reproduced by `GithubApiClientTest.getRepoTree_leavesSharedBuilderUntouched`, which fails on the original code. The concurrent race and the stuck-`INDEXING` case were derived by reading the code, not reproduced.
