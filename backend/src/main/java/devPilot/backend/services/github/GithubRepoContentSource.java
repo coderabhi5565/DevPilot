@@ -4,11 +4,13 @@ import java.util.List;
 import java.util.Map;
 
 import devPilot.backend.services.indexing.RepoContentSource;
+import lombok.extern.slf4j.Slf4j;
 
 /**
  * Reads a repository through the GitHub REST API: one recursive tree call,
  * then one Contents API call per file, pausing between files to respect rate limits.
  */
+@Slf4j
 public class GithubRepoContentSource implements RepoContentSource {
 
     private final GithubApiClient api;
@@ -39,6 +41,10 @@ public class GithubRepoContentSource implements RepoContentSource {
         Map<String, Object> tree = api.getRepoTree(token, owner, repo, branch);
         if (tree == null || tree.get("tree") == null) {
             return List.of();
+        }
+        if (Boolean.TRUE.equals(tree.get("truncated"))) {
+            // GitHub caps recursive trees (100k entries / 7 MB); the rest of the repo is missing.
+            log.warn("GitHub tree for {}/{} was truncated; indexing a partial file list", owner, repo);
         }
         List<Map<String, Object>> entries = (List<Map<String, Object>>) tree.get("tree");
         return entries.stream()
