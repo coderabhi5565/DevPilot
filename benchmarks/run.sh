@@ -25,6 +25,7 @@ if docker ps --format '{{.Names}}' | grep -qx "$REDIS_CONTAINER"; then
 fi
 
 git -C "$ROOT" worktree remove --force "$WT" 2>/dev/null || true
+rm -rf "$WT"; git -C "$ROOT" worktree prune   # leftovers from an interrupted run
 git -C "$ROOT" worktree add --detach --quiet "$WT" "$SHA"
 trap 'git -C "$ROOT" worktree remove --force "$WT" 2>/dev/null || true' EXIT
 mkdir -p "$WT/backend/src/test/java/devPilot/backend/bench"
